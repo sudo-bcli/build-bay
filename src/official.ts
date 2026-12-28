@@ -1,3 +1,4 @@
+import { LocalizedError } from './messages'
 export interface OfficialRelease {
   version: string
   url: string
@@ -24,7 +25,10 @@ function checksum(text: string, filename: string): string {
     const match = /^([a-f\d]{64})\s+\*?(\S+)$/i.exec(line.trim())
     if (match && match[2] === filename) return match[1].toLowerCase()
   }
-  throw new Error(`官方清单没有提供 ${filename} 的 SHA-256`)
+  throw new LocalizedError(
+    `官方清单没有提供 ${filename} 的 SHA-256`,
+    `The official manifest has no SHA-256 digest for ${filename}.`,
+  )
 }
 
 function release(version: string, url: string, sha256: string, executable = ''): OfficialRelease {
@@ -99,7 +103,8 @@ async function godot(os: Platform, arch: string, read: FetchText) {
   const data: unknown = JSON.parse(
     await read('https://api.github.com/repos/godotengine/godot/releases?per_page=8'),
   )
-  if (!Array.isArray(data)) throw new Error('无法解析 Godot 官方发行清单')
+  if (!Array.isArray(data))
+    throw new LocalizedError('无法解析 Godot 官方发行清单', 'Could not read the official Godot release list.')
   const results = new Map<string, OfficialRelease>()
   for (const item of data.slice(0, 8)) {
     if (item?.draft || item?.prerelease || typeof item?.tag_name !== 'string' || !Array.isArray(item.assets))
@@ -130,9 +135,16 @@ export async function officialReleases(
   arch: string,
   fetchText: FetchText,
 ): Promise<OfficialRelease[]> {
-  if (arch !== 'x86_64' && arch !== 'aarch64') throw new Error(`暂不支持 ${arch} 官方包`)
+  if (arch !== 'x86_64' && arch !== 'aarch64')
+    throw new LocalizedError(
+      `暂不支持 ${arch} 官方包`,
+      `Official packages for ${arch} are not supported yet.`,
+    )
   if (arch === 'aarch64' && ((id === 'krita' && os !== 'macos') || (id === 'blender' && os === 'linux'))) {
-    throw new Error(`暂未接入该软件的 ${os} ARM64 官方包`)
+    throw new LocalizedError(
+      `暂未接入该软件的 ${os} ARM64 官方包`,
+      `Official ${os} ARM64 packages are not available for this app yet.`,
+    )
   }
   let releases: OfficialRelease[]
   switch (id) {
@@ -146,8 +158,12 @@ export async function officialReleases(
       releases = await godot(os, arch, fetchText)
       break
     default:
-      throw new Error('该软件没有内置官方版本源')
+      throw new LocalizedError('该软件没有内置官方版本源', 'This app has no built-in official source.')
   }
-  if (!releases.length) throw new Error('官方目录未返回与系统匹配且包含 SHA-256 的版本')
+  if (!releases.length)
+    throw new LocalizedError(
+      '官方目录未返回与系统匹配且包含 SHA-256 的版本',
+      'No official release with a matching platform and SHA-256 digest was found.',
+    )
   return releases
 }

@@ -1,6 +1,6 @@
 # Build Bay
 
-[简体中文](#简体中文) · [English](#english)　|　[下载 Windows x64 ZIP · v0.2.0](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/BuildBay-0.2.0-windows-x64.zip) · [中文文档](https://sudo-bcli.github.io/build-bay/) · [English docs](https://sudo-bcli.github.io/build-bay/en/)
+[简体中文](#简体中文) · [English](#english)　|　[下载 Windows x64 ZIP · v0.3.0](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/BuildBay-0.3.0-windows-x64.zip) · [中文文档](https://sudo-bcli.github.io/build-bay/) · [English docs](https://sudo-bcli.github.io/build-bay/en/)
 
 ## 简体中文
 
@@ -8,12 +8,21 @@ Build Bay 是本地软件和游戏的版本管理器。你可以用旧版 Godot 
 
 ### 在 Windows 上开始使用
 
-1. 从 [v0.2.0 发布页](https://github.com/sudo-bcli/build-bay/releases/tag/v0.2.0) 下载 Windows x64 便携包。此版本**尚未签名**。在下载目录运行 `Get-FileHash .\BuildBay-0.2.0-windows-x64.zip`，与 [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt) 核对。
+1. 从 [v0.3.0 发布页](https://github.com/sudo-bcli/build-bay/releases/tag/v0.3.0) 下载 Windows x64 便携包。此版本**尚未签名**。在下载目录运行 `Get-FileHash .\BuildBay-0.3.0-windows-x64.zip`，与 [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt) 核对。
 2. 完整解压 ZIP，将 `WebView2Loader.dll` 和 `BuildBay.exe` 保留在同一目录。确认系统已安装 Microsoft Edge WebView2 Runtime，双击 `BuildBay.exe`。
 3. 选择左侧的软件。已有安装时，点「添加本地版本」或「添加版本」，选择启动程序，填写版本名。需要下载时，打开「在线版本」，核对来源、版本和文件后确认安装。
 4. 在「本地版本」点选版本，或用「启动」右侧的下拉菜单切换，再点「启动」。若只想临时运行另一版，打开该行的「更多操作 → 启动此版本」。
 
 Windows x64 已实机测试。macOS 和 Linux 已有平台适配和手动 CI 检查流程，尚未真机验证。便携包可移动，软件库和下载内容仍在当前用户的数据目录中。
+
+#### 切换界面语言和外观
+
+打开左下角的「设置」（Settings）。界面语言和外观默认都跟随系统，可单独更改。
+
+- 「界面语言」（Language）下拉框可选「跟随系统」、简体中文或 English。跟随系统时，中文系统显示简体中文，其他系统显示英文。
+- 「外观」（Appearance）可选「跟随系统」、「浅色」或「深色」。
+
+更改即时生效，保存在本机，不会写入导出的软件配置。
 
 ### 管理软件库
 
@@ -96,7 +105,7 @@ function getVersions(data) {
 
 托管安装使用 HTTPS 和 SHA-256，支持 ZIP 的存储及 Deflate 压缩。下载上限 4 GiB，解压上限 16 GiB，最多 10 万项。拒绝路径穿越、链接和特殊文件。校验值能确认文件与清单一致，仍须核实发布者和清单来源。
 
-0.2.0 暂无断点续传、卸载文件、增量更新、任意前端插件、独立品牌打包、支付或 DRM。封面是为本项目生成的原创插图，Windows 应用图标从本机 EXE 读取。第三方名称和图标归各自权利人所有。
+0.3.0 暂无断点续传、卸载文件、增量更新、任意前端插件、独立品牌打包、支付或 DRM。封面是为本项目生成的原创插图，Windows 应用图标从本机 EXE 读取。第三方名称和图标归各自权利人所有。
 
 ### 本地开发
 
@@ -125,26 +134,35 @@ cargo build --manifest-path src-tauri/Cargo.toml --release --features custom-pro
 
 Build Bay manages local versions of software and games. Keep an older Godot release for an existing project, try new features in another, and launch Blender, Krita or your own game builds from the same library. Local launches work offline without an account.
 
-[Download v0.2.0 for Windows x64](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/BuildBay-0.2.0-windows-x64.zip) · [Documentation](https://sudo-bcli.github.io/build-bay/en/) · [简体中文](#简体中文)
+[Download v0.3.0 for Windows x64](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/BuildBay-0.3.0-windows-x64.zip) · [Documentation](https://sudo-bcli.github.io/build-bay/en/) · [简体中文](#简体中文)
 
 ### Get started on Windows
 
-1. Download the portable ZIP from the [v0.2.0 release](https://github.com/sudo-bcli/build-bay/releases/tag/v0.2.0). This build is **unsigned**. In the download folder, run `Get-FileHash .\BuildBay-0.2.0-windows-x64.zip` in PowerShell and compare the result with [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt).
+1. Download the portable ZIP from the [v0.3.0 release](https://github.com/sudo-bcli/build-bay/releases/tag/v0.3.0). This build is **unsigned**. In the download folder, run `Get-FileHash .\BuildBay-0.3.0-windows-x64.zip` in PowerShell and compare the result with [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt).
 2. Extract the entire ZIP. Keep `WebView2Loader.dll` next to `BuildBay.exe`. Make sure the Microsoft Edge WebView2 Runtime is installed, then double-click `BuildBay.exe`.
-3. Pick an app in the sidebar. To register an existing installation, choose **添加本地版本** or **添加版本** (Add version), select its executable and enter a version name. To download a build, open **在线版本** (Online versions) and review the source, version and file before confirming.
-4. Select a release under **本地版本** (Local versions) or use the drop-down beside **启动** (Launch). Click **启动** to run it. To launch another version once without changing your selection, open its row menu and choose **启动此版本** (Launch this version).
+3. Pick an app in the sidebar. To register an existing installation, choose **Add local version** or **Add version**, select its executable and enter a version name. To download a build, open **Online versions** and review the source, version and file before confirming.
+4. Select a release under **Local versions** or use the drop-down beside **Launch**. Click **Launch** to run it. To launch another version once without changing your selection, open its row menu and choose **Launch this version**.
 
 Windows x64 has been tested on hardware. macOS and Linux have platform support and a manually triggered CI workflow, but still need testing on hardware. You can move the portable folder. The library and downloads stay in your user data directory.
 
+#### Change the language and appearance
+
+Open **Settings** (设置) in the lower left. Language and appearance both default to **System**. You can change them independently.
+
+- **Language** (界面语言) offers **System**, **简体中文** and **English**. System uses Simplified Chinese on Chinese-language systems and English elsewhere.
+- **Appearance** (外观) offers **System**, **Light** and **Dark**.
+
+Changes take effect immediately. Build Bay saves them on this device and leaves them out of exported app profiles.
+
 ### Manage your library
 
-- **Add an app.** Press `Ctrl+K` to search. Use **添加软件** (Add software) to enter just a name, or include a version and an absolute path. Pick an `.exe` on Windows, an `.app` on macOS or an executable file on Linux.
-- **Rescan.** On first launch, Build Bay checks the Windows user’s Scoop directory for the three built-in apps, skipping the `current` alias. Use **重新扫描** (Rescan) to find additional versions. Scanning keeps old entries. If a file moved, use **编辑版本** (Edit version) in the row menu to update its path.
-- **Customize or remove entries.** Open **软件设置** (App settings) to edit the name, description and cover or export a profile. To keep only your game, export any profiles you want to retain and remove the other entries. Unlinking a version or removing an app leaves the files on disk. Use **设置 → 恢复内置软件** (Settings → Restore built-in apps) to bring back missing presets.
+- **Add an app.** Press `Ctrl+K` to search. Use **Add software** to enter just a name, or include a version and an absolute path. Pick an `.exe` on Windows, an `.app` on macOS or an executable file on Linux.
+- **Rescan.** On first launch, Build Bay checks the Windows user’s Scoop directory for the three built-in apps, skipping the `current` alias. Use **Rescan** to find additional versions. Scanning keeps old entries. If a file moved, use **Edit version** in the row menu to update its path.
+- **Customize or remove entries.** Open **App settings** to edit the name, description and cover or export a profile. To keep only your game, export any profiles you want to retain and remove the other entries. Unlinking a version or removing an app leaves the files on disk. Use **Settings → Restore built-in apps** to bring back missing presets.
 
 ### Downloads and update notices
 
-Build Bay remembers the source you choose for each app under Online versions. Switching sources leaves installed versions intact. The default **官网直下** (Direct download) works without Scoop. The list shows recent matching packages with SHA-256 checksums. You can add other versions manually.
+Build Bay remembers the source you choose for each app under Online versions. Switching sources leaves installed versions intact. The default **Official** source works without Scoop. The list shows recent matching packages with SHA-256 checksums. You can add other versions manually.
 
 | App | Releases checked | Packages |
 | --- | --- | --- |
@@ -154,14 +172,14 @@ Build Bay remembers the source you choose for each app under Online versions. Sw
 
 - **Install or download.** After confirmation, Build Bay verifies managed Windows and Linux ZIPs, extracts them in a staging directory, registers the new version and selects it. Launch it when ready. On Linux, only the designated executable receives execute permission. For macOS packages and Linux tar.xz or AppImage files, choose a save location. After verification, install manually and add the version to the library. Only grant execute permission to an AppImage you trust. Direct downloads are unavailable for Blender and Krita on Linux ARM64 and Krita on Windows ARM64.
 - **Scoop on Windows.** Install Scoop and add the Extras bucket yourself to use its local manifests for the three built-in apps. The scan path is `%SCOOP%\apps`, defaulting to `%USERPROFILE%\scoop\apps`. Refresh rereads the local manifest, which can lag behind the official site. Selecting a local build leaves Scoop’s `current` alias and system `PATH` unchanged. **Confirming a Scoop install or update may refresh manifests and change `current`, commands or shortcuts.** Manage installations from other buckets through their original source. Build Bay respects your PowerShell execution policy.
-- **Check for updates.** By default, Build Bay checks apps with registered local versions at startup and every six hours while running. An orange **有新版** badge marks an available update. Click the banner below the cover for details. **检查更新** (Check for updates) in the lower left shows the count, versions and errors. You can disable automatic checks in Settings and still check manually. Checks stop on exit and never install, launch or switch versions.
+- **Check for updates.** By default, Build Bay checks apps with registered local versions at startup and every six hours while running. An orange **Update** badge marks an available update. Click the banner below the cover for details. **Check for updates** in the lower left shows the count, versions and errors. You can disable automatic checks in Settings and still check manually. Checks stop on exit and never install, launch or switch versions.
 - **Version comparison.** Build Bay compares the highest recognizable local version with the highest stable version from the selected source, so `1.10` ranks above `1.9`. It recognizes a leading `v`, four-part versions and common prerelease suffixes. Selecting an older build alone won’t trigger an alert. Labels like `nightly` alone cannot be compared.
 
 Upgrading from 0.1.0 keeps your library and selected versions. Untouched built-in sources switch to direct downloads. Edited sources remain available under Custom.
 
 ### Import an app or game
 
-Replace the example path with your own, save the following as JSON and select **导入配置 → 确认导入** (Import profile → Confirm). Each file contains one app object, up to 2 MiB. Duplicate IDs cannot overwrite existing entries. Check exported profiles for local paths and scripts before sharing.
+Replace the example path with your own, save the following as JSON and select **Import profile → Import**. Each file contains one app object, up to 2 MiB. Duplicate IDs cannot overwrite existing entries. Check exported profiles for local paths and scripts before sharing.
 
 ```json
 {
@@ -180,7 +198,7 @@ IDs and version names start with an ASCII letter or digit, allow `. _ + -` and h
 
 ### Custom sources and scripts
 
-In **软件设置 → 版本源与脚本** (App settings → Version source and scripts), choose either remote JSON over HTTPS or embedded JSON. In a profile, set exactly one of `source.url` and `source.data`. Without a script, the source must supply an array of version objects. Paste just the array into the embedded JSON field. Use Import profile for the full app object.
+In **App settings → Sources and scripts**, choose **Remote JSON (HTTPS)** or **Inline JSON**. In a profile, set exactly one of `source.url` and `source.data`. Without a script, the source must supply an array of version objects. Paste just the array into the Inline JSON field. Use Import profile for the full app object.
 
 | Field | Value |
 | --- | --- |
@@ -189,7 +207,7 @@ In **软件设置 → 版本源与脚本** (App settings → Version source and 
 | `sha256` | File SHA-256 as 64 hexadecimal characters, available through PowerShell’s `Get-FileHash` |
 | `executable` | Relative path inside a managed ZIP, including any top-level folder. May be empty for download-only packages. |
 
-If the feed has a `builds` array and the Windows ZIP contains `MyGame.exe` at its root, paste this synchronous function into the script editor. Click **测试解析** (Test parsing), check the result and choose **保存设置** (Save settings).
+If the feed has a `builds` array and the Windows ZIP contains `MyGame.exe` at its root, paste this synchronous function into the script editor. Click **Test parsing**, check the result and choose **Save settings**.
 
 ```js
 function getVersions(data) {
@@ -202,7 +220,7 @@ function getVersions(data) {
 }
 ```
 
-Importing a profile does not run its script. Test parsing and Online versions can read a source and run its script on demand. For bulk and background checks, register a local version and enable **允许后台读取此自定义源并运行脚本** in App settings. Imported profiles cannot grant this permission.
+Importing a profile does not run its script. Test parsing and Online versions can read a source and run its script on demand. For bulk and background checks, register a local version and enable **Allow background checks and scripts for this source** in App settings. Imported profiles cannot grant this permission.
 
 `source.script` stores plain text. Each run processes the input JSON in a fresh QuickJS context without access to the DOM, Tauri, Node.js, networking or the file system. Scripts are limited to 64 KiB, input and output to 2 MiB each, and results to 200 entries. Each run has 24 MiB of memory and about 250 ms. Complex scripts may briefly pause the interface because they run on the UI thread.
 
@@ -217,7 +235,7 @@ Importing a profile does not run its script. Test parsing and Online versions ca
 
 Managed installations use HTTPS and SHA-256. ZIP entries may be stored or compressed with Deflate. Downloads are capped at 4 GiB, extracted data at 16 GiB and archive entries at 100,000. Build Bay rejects path traversal, links and special files. A checksum confirms a match with the manifest. Verify that you trust both the publisher and the manifest source.
 
-Version 0.2.0 does not support resumable downloads, file removal, incremental updates, arbitrary frontend plugins, custom-branded builds, payments or DRM. Cover illustrations were generated for this project. Windows app icons come from local EXE files. Third-party names and icons belong to their respective owners.
+Version 0.3.0 does not support resumable downloads, file removal, incremental updates, arbitrary frontend plugins, custom-branded builds, payments or DRM. Cover illustrations were generated for this project. Windows app icons come from local EXE files. Third-party names and icons belong to their respective owners.
 
 ### Local development
 

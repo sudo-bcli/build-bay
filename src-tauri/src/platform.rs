@@ -6,12 +6,30 @@ use std::{
     process::Command,
 };
 
-pub async fn pick_executable() -> Option<PathBuf> {
-    let picker = rfd::AsyncFileDialog::new().set_title("选择启动程序");
+pub async fn pick_executable(english: bool) -> Option<PathBuf> {
+    let picker = rfd::AsyncFileDialog::new().set_title(if english {
+        "Choose executable"
+    } else {
+        "选择启动程序"
+    });
     #[cfg(windows)]
-    let picker = picker.add_filter("Windows 应用程序", &["exe"]);
+    let picker = picker.add_filter(
+        if english {
+            "Windows application"
+        } else {
+            "Windows 应用程序"
+        },
+        &["exe"],
+    );
     #[cfg(target_os = "macos")]
-    let picker = picker.add_filter("macOS 应用程序", &["app"]);
+    let picker = picker.add_filter(
+        if english {
+            "macOS application"
+        } else {
+            "macOS 应用程序"
+        },
+        &["app"],
+    );
     picker.pick_file().await.map(|f| f.path().to_owned())
 }
 

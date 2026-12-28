@@ -21,6 +21,7 @@ import {
   Settings,
   SlidersHorizontal,
 } from 'lucide-react'
+import { version as appVersion } from '../package.json'
 import * as host from './host'
 import { add, detach, parseProfile, presets, same, setBuild, update, mergeScan } from './model'
 import type { Library, Profile, LocalBuild, Release, Progress } from './types'
@@ -29,7 +30,11 @@ import { UpdateBanner, UpdateSummary, Catalog } from './UpdatesPanel'
 import { useUpdates } from './useUpdates'
 import { builtIn, channelFor, updateFor } from './updates'
 import { runtime, entryLabel } from './runtime'
+import { asFailure, descriptionFor, errorText, useText } from './i18n'
+import { startPreferences } from './preferences'
+import { LocalizedError } from './messages'
 import './style.css'
+import { Appearance } from './Appearance'
 
 type Popup =
   | 'addApp'
@@ -43,7 +48,6 @@ type Popup =
   | 'updates'
   | 'import'
   | 'install'
-const origin = { Local: '手动添加', Scoop: 'Scoop', BuildBay: 'Build Bay' }
 
 function AppIcon({ app }: { app: Profile }) {
   const [url, setUrl] = useState('')
@@ -91,8 +95,10 @@ function Empty({ title, children }: { title: string; children?: ReactNode }) {
 }
 
 function App() {
+  const t = useText()
+  const origin = { Local: t('手动添加', 'Manual'), Scoop: 'Scoop', BuildBay: 'Build Bay' }
   const [lib, setLib] = useState<Library>()
-  const [fatal, setFatal] = useState('')
+  const [fatal, setFatal] = useState<string | Error>('')
   const [root, setRoot] = useState('')
   const [search, setSearch] = useState('')
   const [online, setOnline] = useState(false)
@@ -103,9 +109,9 @@ function App() {
   const [target, setTarget] = useState<LocalBuild>()
   const [pending, setPending] = useState<Profile>()
   const [release, setRelease] = useState<Release>()
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<string | Error | [string, string]>('')
   const [progress, setProgress] = useState<Progress | null>(null)
-  const [problem, setProblem] = useState('')
+  const [problem, setProblem] = useState<string | Error>('')
   const searchBox = useRef<HTMLInputElement>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const timer = useRef<number>(0)
@@ -127,7 +133,7 @@ function App() {
             .then(setScoop)
             .catch(() => {})
       })
-      .catch((e) => setFatal(String(e)))
+      .catch((e) => setFatal(asFailure(e)))
     function key(e: KeyboardEvent) {
       if (e.key === 'Escape') setMenu('')
       if (e.ctrlKey && e.key.toLowerCase() === 'k') {
@@ -146,7 +152,7 @@ function App() {
     }
   }, [])
 
-  function notify(text: string) {
+  function notify(text: string | Error | [string, string]) {
     setMessage(text)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setMessage(''), 3800)
@@ -163,14 +169,14 @@ function App() {
         {fatal ? (
           <>
             <CircleAlert />
-            {fatal}
+            {errorText(fatal)}
             <button className="secondary" onClick={() => location.reload()}>
-              重试
+              {t('重试', 'Retry')}
             </button>
           </>
         ) : (
           <>
-            <LoaderCircle className="spin" /> 正在读取本地软件库
+            <LoaderCircle className="spin" /> {t('正在读取本地软件库', 'Loading your library')}
           </>
         )}
       </div>
@@ -184,7 +190,8 @@ function App() {
   const available = presets().filter((a) => !library.apps.some((b) => same(a.id, b.id)))
   const matches = library.apps.filter((a) => a.name.toLowerCase().includes(search.trim().toLowerCase()))
   async function persist(next: Library) {
-    if (writing.current) throw new Error('正在保存，请稍后再试')
+    if (writing.current)
+      throw new LocalizedError('正在保存，请稍后再试', 'Saving changes. Try again in a moment.')
     writing.current = true
     try {
       await host.save(next)
@@ -203,7 +210,7 @@ function App() {
     await persist(update(library, p))
   }
   function change(next: Library) {
-    persist(next).catch((e) => (popup ? setProblem(String(e)) : notify(String(e))))
+    persist(next).catch((e) => (popup ? setProblem(asFailure(e)) : notify(asFailure(e))))
   }
   function select(version: string) {
     if (app) change(update(library, { ...app, selected: version }))
@@ -213,9 +220,9 @@ function App() {
     setBusy(true)
     try {
       await host.activate(app.id, b.version, folder)
-      if (!folder) notify('已启动 ' + app.name + ' ' + b.version)
+      if (!folder) notify(['已启动 ' + app.name + ' ' + b.version, 'Launched ' + app.name + ' ' + b.version])
     } catch (e) {
-      notify(String(e))
+      notify(asFailure(e))
     } finally {
       setBusy(false)
     }
@@ -227,22 +234,30 @@ function App() {
       const next = await host.scan(app)
       await commit(next)
       const count = next.versions.length - app.versions.length
-      notify(count ? '发现 ' + count + ' 个新版本' : '已扫描 Scoop，未发现新版本')
+      notify(
+        count
+          ? [
+              '发现 ' + count + ' 个新版本',
+              'Found ' + count + (count === 1 ? ' new version' : ' new versions'),
+            ]
+          : ['已扫描 Scoop，未发现新版本', 'Scoop scan complete. No new versions found.'],
+      )
     } catch (e) {
-      notify(String(e))
+      notify(asFailure(e))
     } finally {
       setBusy(false)
     }
   }
   async function importFile(file: File) {
     try {
-      if (file.size > 2 * 1024 * 1024) throw new Error('配置不能超过 2 MiB')
+      if (file.size > 2 * 1024 * 1024)
+        throw new LocalizedError('配置不能超过 2 MiB', 'Profiles cannot exceed 2 MiB.')
       const p = parseProfile(JSON.parse((await file.text()).replace(/^\uFEFF/, '')))
       add(library, p)
       setPending(p)
       open('import')
     } catch (e) {
-      notify('导入失败 · ' + e)
+      notify(t('导入失败 · ', 'Import failed · ') + errorText(e))
     }
   }
   async function startInstall() {
@@ -256,23 +271,26 @@ function App() {
         const versions = await host.scoopInstall(app.id, release.version)
         await commit({ ...mergeScan(app, versions), selected: release.version })
         setOnline(false)
-        notify('已通过 Scoop 登记 ' + release.version)
+        notify(['已通过 Scoop 登记 ' + release.version, 'Added ' + release.version + ' via Scoop'])
         return
       }
       if (release.kind === 'file') {
         const path = await host.download(release)
         if (path) {
           close()
-          notify('已校验并保存到 ' + path + '。完成安装后请添加本地版本。')
+          notify([
+            '已校验并保存到 ' + path + '。完成安装后请添加本地版本。',
+            'Verified and saved to ' + path + '. Install it, then add it as a local version.',
+          ])
         }
         return
       }
       const build = await host.install(app.id, release)
       await commit(setBuild(app, build))
       setOnline(false)
-      notify('安装完成，已选择 ' + build.version)
+      notify(['安装完成，已选择 ' + build.version, 'Installed and selected ' + build.version])
     } catch (e) {
-      setProblem(String(e))
+      setProblem(asFailure(e))
     } finally {
       off?.()
       setProgress(null)
@@ -280,12 +298,12 @@ function App() {
   }
   const softwareButton = (
     <button className="add-app" onClick={() => open('addApp')}>
-      <Plus /> 添加软件
+      <Plus /> {t('添加软件', 'Add software')}
     </button>
   )
   const addBuild = (
     <button className="secondary" onClick={() => open('addBuild')}>
-      <Plus /> 添加版本
+      <Plus /> {t('添加版本', 'Add version')}
     </button>
   )
   return (
@@ -300,15 +318,15 @@ function App() {
           <input
             ref={searchBox}
             type="search"
-            placeholder="搜索软件"
-            aria-label="搜索软件"
+            placeholder={t('搜索软件', 'Search apps')}
+            aria-label={t('搜索软件', 'Search apps')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
           {!search && <kbd>Ctrl K</kbd>}
         </div>
         <div className="caption">
-          <Layers3 /> 软件库 <span>{library.apps.length}</span>
+          <Layers3 /> {t('软件库', 'Library')} <span>{library.apps.length}</span>
         </div>
         <nav>
           {matches.map((item) => (
@@ -323,16 +341,16 @@ function App() {
               {badges.includes(item) ? (
                 <span
                   className="badge"
-                  title={'发现新版 ' + updateFor(item, updates.get(item)!.items)!.newest}
+                  title={t('发现新版 ', 'New version ') + updateFor(item, updates.get(item)!.items)!.newest}
                 >
-                  有新版
+                  {t('有新版', 'Update')}
                 </span>
               ) : (
                 <span className="count">{item.versions.length}</span>
               )}
             </button>
           ))}
-          {search && !matches.length && <p className="hint">没有匹配的软件</p>}
+          {search && !matches.length && <p className="hint">{t('没有匹配的软件', 'No matching apps')}</p>}
           {softwareButton}
         </nav>
         <div className="tools">
@@ -342,7 +360,7 @@ function App() {
               updates.checkAll()
             }}
           >
-            <BellRing /> 检查更新
+            <BellRing /> {t('检查更新', 'Check for updates')}
             {badges.length > 0 && <span className="badge">{badges.length}</span>}
           </button>
           <input
@@ -357,29 +375,29 @@ function App() {
             }}
           />
           <button onClick={() => fileInput.current?.click()}>
-            <FileInput /> 导入配置
+            <FileInput /> {t('导入配置', 'Import profile')}
           </button>
           <button onClick={() => open('prefs')}>
-            <Settings /> 设置 <small>v0.2.0</small>
+            <Settings /> {t('设置', 'Settings')} <small>v{appVersion}</small>
           </button>
         </div>
       </aside>
       {!app ? (
-        <Empty title="软件库是空的">{softwareButton}</Empty>
+        <Empty title={t('软件库是空的', 'Your library is empty')}>{softwareButton}</Empty>
       ) : (
         <main key={app.id}>
           <section className={'hero ' + (app.cover ?? 'explorer')}>
             <div className="hero-img"></div>
             <button className="settings" onClick={() => open('manage')}>
-              <SlidersHorizontal /> 软件设置
+              <SlidersHorizontal /> {t('软件设置', 'App settings')}
             </button>
             <div className="identity">
               <h1 className="cut" title={app.name}>
                 {app.name}
               </h1>
               {app.description && (
-                <p className="cut" title={app.description}>
-                  {app.description}
+                <p className="cut" title={descriptionFor(app)}>
+                  {descriptionFor(app)}
                 </p>
               )}
             </div>
@@ -393,11 +411,11 @@ function App() {
                       disabled={busy}
                       title={selected.path}
                     >
-                      <Play fill="currentColor" /> 启动
+                      <Play fill="currentColor" /> {t('启动', 'Launch')}
                     </button>
                     <button
                       className="switch"
-                      aria-label="切换版本"
+                      aria-label={t('切换版本', 'Switch version')}
                       onClick={() => setMenu(menu === 'choose' ? '' : 'choose')}
                     >
                       <span className="cut">{selected.version}</span>
@@ -416,8 +434,8 @@ function App() {
                   </div>
                   <button
                     className="folder"
-                    title="打开当前版本文件夹"
-                    aria-label="打开当前版本文件夹"
+                    title={t('打开当前版本文件夹', 'Open current version folder')}
+                    aria-label={t('打开当前版本文件夹', 'Open current version folder')}
                     onClick={() => activate(selected, true)}
                   >
                     <FolderOpen />
@@ -430,11 +448,11 @@ function App() {
                 >
                   {sourceReady ? (
                     <>
-                      <ArrowDownToLine /> 获取版本
+                      <ArrowDownToLine /> {t('获取版本', 'Get versions')}
                     </>
                   ) : (
                     <>
-                      <Plus /> 添加本地版本
+                      <Plus /> {t('添加本地版本', 'Add local version')}
                     </>
                   )}
                 </button>
@@ -445,20 +463,25 @@ function App() {
           <section className="pane">
             <header className="tabs">
               <button className={!online ? 'on' : ''} onClick={() => setOnline(false)}>
-                本地版本 <span>{app.versions.length}</span>
+                {t('本地版本', 'Local versions')} <span>{app.versions.length}</span>
               </button>
               <button className={online ? 'on' : ''} onClick={() => setOnline(true)}>
-                在线版本
+                {t('在线版本', 'Online versions')}
               </button>
               <div className="actions">
                 {!online && runtime.os === 'windows' && app.scan && (
-                  <button className="plain" title="扫描本机 Scoop 软件目录" disabled={busy} onClick={rescan}>
-                    <RefreshCw /> 重新扫描
+                  <button
+                    className="plain"
+                    title={t('扫描本机 Scoop 软件目录', 'Scan the local Scoop apps folder')}
+                    disabled={busy}
+                    onClick={rescan}
+                  >
+                    <RefreshCw /> {t('重新扫描', 'Rescan')}
                   </button>
                 )}
                 {online ? (
                   <button className="secondary" onClick={() => open('source')}>
-                    <CodeXml /> 版本源
+                    <CodeXml /> {t('版本源', 'Source')}
                   </button>
                 ) : (
                   addBuild
@@ -492,10 +515,10 @@ function App() {
             ) : app.versions.length ? (
               <div className="list">
                 <div className="grid head">
-                  <span>版本</span>
-                  <span>来源</span>
-                  <span>启动路径</span>
-                  <span>操作</span>
+                  <span>{t('版本', 'Version')}</span>
+                  <span>{t('来源', 'Source')}</span>
+                  <span>{t('启动路径', 'Executable path')}</span>
+                  <span>{t('操作', 'Actions')}</span>
                 </div>
                 <div className="rows" onScroll={() => setMenu('')}>
                   {app.versions.map((b) => (
@@ -504,11 +527,11 @@ function App() {
                         className="version"
                         onClick={() => select(b.version)}
                         aria-pressed={b === selected}
-                        title={'选择 ' + b.version}
+                        title={t('选择 ', 'Select ') + b.version}
                       >
                         <span className="radio"></span>
                         <span className="cut">{b.version}</span>
-                        {b === selected && <em>当前</em>}
+                        {b === selected && <em>{t('当前', 'Current')}</em>}
                       </button>
                       <span className="provider">{origin[b.origin]}</span>
                       <button className="filepath" title={b.path} onClick={() => activate(b, true)}>
@@ -517,8 +540,8 @@ function App() {
                       <div className="ops">
                         <button
                           className="icon"
-                          aria-label={'打开文件夹 ' + b.version}
-                          title="打开文件夹"
+                          aria-label={t('打开文件夹 ', 'Open folder for ') + b.version}
+                          title={t('打开文件夹', 'Open folder')}
                           onClick={() => activate(b, true)}
                         >
                           <FolderOpen />
@@ -526,7 +549,7 @@ function App() {
                         <button
                           className="icon"
                           data-menu
-                          aria-label={'更多操作 ' + b.version}
+                          aria-label={t('更多操作 ', 'More actions for ') + b.version}
                           onClick={(e) => {
                             const rect = e.currentTarget.getBoundingClientRect()
                             const y = rect.bottom + 148 > window.innerHeight ? rect.top - 140 : rect.bottom
@@ -544,9 +567,12 @@ function App() {
                 </div>
               </div>
             ) : (
-              <Empty title="尚未添加本地版本">
+              <Empty title={t('尚未添加本地版本', 'No local versions yet')}>
                 <button className="plain" onClick={() => open('addBuild')}>
-                  选择本机{entryLabel[runtime.os]}文件
+                  {t(
+                    '选择本机' + entryLabel[runtime.os] + '文件',
+                    'Choose a local ' + entryLabel[runtime.os],
+                  )}
                 </button>
               </Empty>
             )}
@@ -561,11 +587,11 @@ function App() {
               void activate(target)
             }}
           >
-            启动此版本
+            {t('启动此版本', 'Launch this version')}
           </button>
-          <button onClick={() => open('edit')}>编辑版本</button>
+          <button onClick={() => open('edit')}>{t('编辑版本', 'Edit version')}</button>
           <button className="warn" onClick={() => open('detach')}>
-            解除关联
+            {t('解除关联', 'Unlink version')}
           </button>
         </div>
       )}
@@ -600,13 +626,14 @@ function App() {
               await persist({ ...library, active: item.id })
               setOnline(true)
             } catch (e) {
-              notify(String(e))
+              notify(asFailure(e))
             }
           }}
         />
       )}
       {popup === 'prefs' && (
-        <Modal title="设置" close={close}>
+        <Modal title={t('设置', 'Settings')} close={close}>
+          <Appearance />
           <label className="checkline">
             <input
               type="checkbox"
@@ -620,22 +647,31 @@ function App() {
                   await host.save(next)
                 } catch (e) {
                   setLib(library)
-                  setProblem(String(e))
+                  setProblem(asFailure(e))
                 } finally {
                   writing.current = false
                 }
               }}
             />
-            自动检查软件更新
+            {t('自动检查软件更新', 'Check for updates automatically')}
           </label>
           <p className="hint">
-            启动后及每 6 小时检查已安装软件。仅提示新版，不自动安装。自定义源需在软件设置里单独开启。
+            {t(
+              '启动后及每 6 小时检查已安装软件。仅提示新版，不自动安装。自定义源需在软件设置里单独开启。',
+              'Check on startup and every 6 hours. Updates require confirmation. Enable custom sources separately in App settings.',
+            )}
           </p>
           <label>
-            软件库目录<code>{root}</code>
+            {t('软件库目录', 'Library folder')}
+            <code>{root}</code>
           </label>
-          <p className="hint">配置保存在 library.json，托管版本保存在 packages。外部安装的程序保留在原位。</p>
-          <label>恢复内置软件</label>
+          <p className="hint">
+            {t(
+              '软件记录保存在 library.json，托管版本保存在 packages。外部安装的程序保留在原位。',
+              'App profiles are in library.json and managed builds in packages. External apps stay in place.',
+            )}
+          </p>
+          {available.length > 0 && <label>{t('恢复内置软件', 'Restore built-in apps')}</label>}
           {available.length ? (
             available.map((a) => (
               <button
@@ -645,46 +681,64 @@ function App() {
                   host
                     .scan(a)
                     .then((p) => change(add(library, p)))
-                    .catch((e) => setProblem(String(e)))
+                    .catch((e) => setProblem(asFailure(e)))
                 }
               >
                 <Plus /> {a.name}
               </button>
             ))
           ) : (
-            <p className="hint">全部内置软件均在库中。可以在软件设置里移除不需要的条目。</p>
+            <p className="hint">{t('所有内置软件都已在库中。', 'All built-in apps are in your library.')}</p>
           )}
-          {problem && <p role="alert">{problem}</p>}
+          {problem && <p role="alert">{errorText(problem)}</p>}
           <footer>
             <button className="primary" onClick={close}>
-              完成
+              {t('完成', 'Done')}
             </button>
           </footer>
         </Modal>
       )}
       {popup === 'import' && pending && (
-        <Modal title="导入软件配置" close={close}>
+        <Modal title={t('导入软件配置', 'Import app profile')} close={close}>
           <h3>{pending.name}</h3>
           <div className="hint">
-            {pending.versions.length} 个本地版本{pending.source?.script && ' · 包含自定义脚本'}
+            {pending.versions.length}
+            {t(' 个本地版本', pending.versions.length === 1 ? ' local version' : ' local versions')}
+            {pending.source?.script && t(' · 包含自定义脚本', ' · Includes a custom script')}
           </div>
-          {pending.source && <code>{pending.source.url ?? '内嵌 JSON'}</code>}
-          <p>仅导入可信配置。导入时不会联网或运行程序。打开在线版本时将读取版本源并运行配置的转换脚本。</p>
-          {problem && <p role="alert">{problem}</p>}
+          {pending.source && <code>{pending.source.url ?? t('内嵌 JSON', 'Inline JSON')}</code>}
+          <p>
+            {t(
+              '仅导入可信配置。导入时不会联网或运行程序。打开在线版本时将读取版本源并运行配置的转换脚本。',
+              'Import only trusted profiles. Importing works offline and runs no programs. Opening Online versions reads the source and runs its conversion script.',
+            )}
+          </p>
+          {problem && <p role="alert">{errorText(problem)}</p>}
           <Actions close={close}>
             <button className="primary" onClick={() => change(add(library, pending))}>
-              确认导入
+              {t('确认导入', 'Import')}
             </button>
           </Actions>
         </Modal>
       )}
       {(popup === 'remove' || popup === 'detach') && app && (
-        <Modal title={popup === 'remove' ? '移除软件' : '解除版本关联'} close={close}>
+        <Modal
+          title={popup === 'remove' ? t('移除软件', 'Remove app') : t('解除版本关联', 'Unlink version')}
+          close={close}
+        >
           <p>
-            确认从软件库移除 {app.name} {popup === 'detach' ? target?.version : '及全部版本记录'}
-            ？磁盘中的文件将保留。
+            {popup === 'detach'
+              ? t(
+                  `确认解除 ${app.name} ${target?.version} 的关联？`,
+                  `Unlink ${app.name} ${target?.version} from your library? `,
+                )
+              : t(
+                  `确认从软件库移除 ${app.name} 及全部版本记录？`,
+                  `Remove ${app.name} and all its versions from your library? `,
+                )}
+            {t('磁盘中的文件将保留。', 'Files on disk will be kept.')}
           </p>
-          {problem && <p role="alert">{problem}</p>}
+          {problem && <p role="alert">{errorText(problem)}</p>}
           <Actions close={close}>
             <button
               className="danger"
@@ -694,7 +748,7 @@ function App() {
                 change({ ...library, apps, active: apps[0]?.id ?? '' })
               }}
             >
-              确认移除
+              {t('确认移除', 'Remove')}
             </button>
           </Actions>
         </Modal>
@@ -712,11 +766,12 @@ function App() {
       )}
       {message && (
         <div role="status" className="toast">
-          {message}
+          {Array.isArray(message) ? t(...message) : errorText(message)}
         </div>
       )}
     </div>
   )
 }
 
+startPreferences()
 createRoot(document.getElementById('root')!).render(<App />)

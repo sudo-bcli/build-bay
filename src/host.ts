@@ -5,6 +5,8 @@ import { resolveProvider } from './providers'
 import { officialReleases } from './official'
 import { channelFor, migrate } from './updates'
 import { runtime, type Platform } from './runtime'
+import { isEnglish } from './i18n'
+import { LocalizedError } from './messages'
 
 export interface ScoopInfo {
   available: boolean
@@ -43,9 +45,17 @@ export async function candidates(app: Profile): Promise<Release[]> {
       return releases(app)
     case 'scoop': {
       const scoop = await info()
-      if (!scoop.available) throw new Error('未检测到 Scoop，请选择官网直下。')
+      if (!scoop.available)
+        throw new LocalizedError(
+          '未检测到 Scoop，请选择官网直下。',
+          'Scoop was not found. Choose Official instead.',
+        )
       const item = scoop.packages[app.id]
-      if (!item) throw new Error('找不到该软件的本机 Extras 清单，请先配置 Scoop Extras 或选择官网直下。')
+      if (!item)
+        throw new LocalizedError(
+          '找不到该软件的本机 Extras 清单，请先配置 Scoop Extras 或选择官网直下。',
+          'No local manifest was found for this app. Set up Scoop Extras or choose Official.',
+        )
       return [
         {
           kind: 'scoop',
@@ -62,7 +72,8 @@ export async function candidates(app: Profile): Promise<Release[]> {
 
 export const scoopInstall = (id: string, version: string) =>
   invoke<LocalBuild[]>('scoop_install', { id, version })
-export const download = ({ url, sha256 }: Release) => invoke<string | null>('download_file', { url, sha256 })
+export const download = ({ url, sha256 }: Release) =>
+  invoke<string | null>('download_file', { url, sha256, english: isEnglish() })
 export async function releases(app: Profile) {
   if (!app.source) return []
   const { url, data, script } = app.source
@@ -75,7 +86,8 @@ export const install = (id: string, release: Release) =>
 export const activate = (id: string, version: string, folder: boolean) =>
   invoke<void>('activate', { id, version, folder })
 export const folder = () => invoke<string>('library_folder')
-export const browse = () => invoke<string | null>('pick_executable')
-export const exportConfig = (profile: Profile) => invoke<boolean>('export_profile', { profile })
+export const browse = () => invoke<string | null>('pick_executable', { english: isEnglish() })
+export const exportConfig = (profile: Profile) =>
+  invoke<boolean>('export_profile', { profile, english: isEnglish() })
 export const icon = (id: string, version: string) =>
   invoke<{ width: number; height: number; pixels: number[] }>('app_icon', { id, version })

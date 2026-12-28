@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Library, Profile, Release } from './types'
 import { candidates } from './host'
+import { asFailure } from './i18n'
 import { channelFor, mayCheck } from './updates'
 
 export interface Result {
   fetching: boolean
   items: Release[]
   checked?: number
-  error?: string
+  error?: string | Error
 }
 
 function key(app: Profile) {
@@ -34,7 +35,7 @@ export function useUpdates(lib: Library | undefined, online: boolean) {
       })
       .catch((err) => {
         setChecks((prev) =>
-          new Map(prev).set(k, { items: [], ...prev.get(k), fetching: false, error: String(err) }),
+          new Map(prev).set(k, { items: [], ...prev.get(k), fetching: false, error: asFailure(err) }),
         )
       })
       .finally(() => inflight.current.delete(k))

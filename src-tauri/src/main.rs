@@ -30,8 +30,13 @@ fn library_folder(app: AppHandle) -> Result<PathBuf> {
 }
 
 #[tauri::command]
-async fn pick_executable() -> Option<PathBuf> {
-    platform::pick_executable().await
+async fn pick_executable(english: bool) -> Option<PathBuf> {
+    platform::pick_executable(english).await
+}
+
+#[tauri::command]
+fn system_language() -> Option<String> {
+    sys_locale::get_locale()
 }
 
 #[tauri::command]
@@ -40,18 +45,34 @@ fn system_info() -> serde_json::Value {
 }
 
 #[tauri::command]
-async fn download_file(app: AppHandle, url: String, sha256: String) -> Result<Option<PathBuf>> {
-    installer::download_file(&app, &url, &sha256).await
+async fn download_file(
+    app: AppHandle,
+    url: String,
+    sha256: String,
+    english: bool,
+) -> Result<Option<PathBuf>> {
+    installer::download_file(&app, &url, &sha256, english).await
 }
 
 #[tauri::command]
-async fn export_profile(profile: library::Profile) -> Result<bool> {
+async fn export_profile(profile: library::Profile, english: bool) -> Result<bool> {
     if !library::component(&profile.id) {
         return Err("无效的软件 ID".into());
     }
     let picked = rfd::AsyncFileDialog::new()
-        .set_title("导出软件配置")
-        .add_filter("BuildBay 配置", &["json"])
+        .set_title(if english {
+            "Export app profile"
+        } else {
+            "导出软件配置"
+        })
+        .add_filter(
+            if english {
+                "Build Bay profile"
+            } else {
+                "Build Bay 配置"
+            },
+            &["json"],
+        )
         .set_file_name(format!("{}.json", profile.id))
         .save_file()
         .await;
@@ -174,6 +195,7 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             system_info,
+            system_language,
             download_file,
             scoop::scoop_info,
             scoop::scoop_install,

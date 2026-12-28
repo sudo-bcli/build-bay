@@ -143,13 +143,18 @@ pub async fn download_file(
     app: &tauri::AppHandle,
     url: &str,
     sha256: &str,
+    english: bool,
 ) -> Result<Option<PathBuf>, String> {
     let url = checked_url(url, sha256)?;
     let suggested = package_name(&url)?;
     let extension = suggested.rsplit('.').next().ok_or("文件名缺少扩展名")?;
     let picked = rfd::AsyncFileDialog::new()
-        .set_title("保存安装包")
-        .add_filter("安装包", &[extension])
+        .set_title(if english {
+            "Save package"
+        } else {
+            "保存安装包"
+        })
+        .add_filter(if english { "Package" } else { "安装包" }, &[extension])
         .set_file_name(&suggested)
         .save_file()
         .await;
