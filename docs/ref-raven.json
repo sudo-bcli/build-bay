@@ -1,0 +1,14 @@
+{
+  "id": "ref-raven",
+  "name": "Ref Raven",
+  "source": {
+    "data": [
+      {
+        "version": "0.1.0",
+        "url": "https://github.com/sudo-bcli/ref-raven/releases/download/v0.1.0/Ref-Raven-0.1.0-windows-x64.zip",
+        "sha256": "b40b9bfb5932f57041dcb36d9008aab9c641ec9dfe7e8b64bfee37d60a940694",
+        "executable": "win-unpacked/Ref Raven.exe"
+      }
+    ]
+  }
+}

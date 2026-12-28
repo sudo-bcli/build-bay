@@ -43,7 +43,7 @@ type Popup =
   | 'updates'
   | 'import'
   | 'install'
-const origin = { Local: '手动添加', Scoop: 'Scoop', BuildBay: 'BuildBay' }
+const origin = { Local: '手动添加', Scoop: 'Scoop', BuildBay: 'Build Bay' }
 
 function AppIcon({ app }: { app: Profile }) {
   const [url, setUrl] = useState('')
@@ -293,7 +293,7 @@ function App() {
       <aside>
         <div className="brand">
           <img src="/buildbay.svg" alt="" />
-          BuildBay
+          Build Bay
         </div>
         <div className="search">
           <Search />

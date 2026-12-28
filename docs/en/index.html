@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Manage multiple versions of Blender, Krita, Godot and your own games in one launcher.">
+  <meta name="theme-color" content="#0c1119">
+  <title>Build Bay · User guide</title>
+  <link rel="alternate" hreflang="zh-CN" href="https://sudo-bcli.github.io/build-bay/">
+  <link rel="alternate" hreflang="en" href="https://sudo-bcli.github.io/build-bay/en/">
+  <link rel="icon" href="../assets/buildbay.svg">
+  <link rel="stylesheet" href="../assets/guide.css">
+  <script src="../assets/guide.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <div class="bar wrap">
+      <a class="logo" href="#top"><img src="../assets/buildbay.svg" alt="">Build Bay</a>
+      <span class="brand-docs">User guide</span>
+      <a class="lang" href="../" lang="zh-CN" hreflang="zh-CN"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg>简体中文</a>
+      <a class="git" href="https://github.com/sudo-bcli/build-bay" aria-label="GitHub">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21v-3c0-1 .2-2 1-2.4-3.8-.4-6.5-1.8-6.5-6.2 0-1.5.5-2.6 1.5-3.6-.5-1.4-.5-2.6 0-3.8 1.5 0 3 1 4 1.7a15 15 0 0 1 6 0C16 3 17.5 2 19 2c.5 1.2.5 2.4 0 3.8 1 1 1.5 2.1 1.5 3.6 0 4.4-2.7 5.8-6.5 6.2.8.4 1 1.4 1 2.4v3M9 19C4 21 5 16 2 16"/></svg>
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <h1>Build Bay</h1>
+      <p>Manage multiple versions of Blender, Krita, Godot and your own games in one launcher.</p>
+      <div class="buttons">
+        <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/BuildBay-0.2.0-windows-x64.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Windows</a>
+        <a class="secondary" href="#start">Quick start ↓</a>
+      </div>
+      <div class="meta">v0.2.0 &nbsp;·&nbsp; Portable x64 ZIP &nbsp;·&nbsp; 4.75 MiB &nbsp;·&nbsp; <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256</a></div>
+    </div>
+    <div class="layout">
+      <aside>
+        <div class="label">On this page</div>
+        <nav aria-label="User guide">
+          <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Quick start</a>
+          <a href="#library"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l6 14"/></svg>Local versions</a>
+          <a href="#downloads"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download sources</a>
+          <a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Update alerts</a>
+          <a href="#custom"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>Custom sources</a>
+          <a href="#faq"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2c-1.4 1-2 1-2 3M12 17h.01"/></svg>Troubleshooting</a>
+        </nav>
+        <div class="extra">
+          <a href="https://github.com/sudo-bcli/build-bay/releases">Releases ↗</a>
+          <a href="https://github.com/sudo-bcli/build-bay/issues">Report an issue ↗</a>
+        </div>
+      </aside>
+      <article>
+      <section id="start">
+        <h2>Quick start</h2>
+        <ol>
+          <li><strong>Extract and launch</strong>Extract the entire Windows x64 ZIP. Keep <code>WebView2Loader.dll</code> next to <code>BuildBay.exe</code> and double-click the EXE. You need Microsoft Edge WebView2 Runtime.</li>
+        <li><strong>Add your first version</strong>Choose Blender, Krita or Godot on the left. Already installed? Open Local versions (本地版本), click Add version (添加版本) and enter the version and executable. Otherwise, open Online versions (在线版本), choose Official (官网直下), review the package and confirm installation.</li>
+        <li><strong>Pick a version and run it</strong>Click the version number beside Launch (启动), pick a version, then click Launch. Build Bay remembers your choice next time.</li>
+        </ol>
+        <figure>
+          <a href="../assets/windows.webp"><img width="1180" height="770" loading="lazy" src="../assets/windows.webp" alt="Build Bay showing Blender releases and the official and Scoop source options"></a>
+          <figcaption>Online versions in the Windows build. Select the screenshot to open it at full size.</figcaption>
+        </figure>
+        <p>The 0.2.0 release is an unsigned Windows x64 build. In PowerShell, run <code>Get-FileHash .\BuildBay-0.2.0-windows-x64.zip</code> and compare the result with the <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256 checksum</a>. The macOS and Linux ports still need testing on hardware.</p>
+      </section>
+
+      <section id="library">
+        <h2>Local versions</h2>
+        <p>Need an older Godot build for one project? Open the row’s More menu (⋯) and select Launch this version (启动此版本). Your preferred version stays the same.</p>
+        <h3>Add your own game</h3>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search. Choose Add software (添加软件) to register a game. Start with just the name or include the version and EXE. Keep builds in separate folders and use Add version (添加版本) to register each one.</p>
+        <p>To register multiple builds together, save the <a href="../island.json" download>sample game profile</a>, replace both <code>path</code> values with your own absolute paths and choose Import profile (导入配置). Use one JSON file per app and a unique <code>id</code>.</p>
+        <h3>Organize the library</h3>
+        <p>In App settings (软件设置), rename an app, change its artwork, export its profile or remove it. For a single-game launcher, remove the other entries. Restore the built-in profiles under Settings (设置) → Restore built-ins (恢复内置软件).</p>
+        <p class="notice">Unlinking a version or removing an app keeps the installed files on disk. Check exported JSON for local paths and scripts before sharing it.</p>
+      </section>
+
+      <section id="downloads">
+        <h2>Download sources</h2>
+        <p>Choose a source in Online versions (在线版本). Each app remembers its own source. Changing it keeps your existing installations.</p>
+        <h3>Official downloads</h3>
+        <p>Build Bay checks recent releases from Blender, KDE and Godot’s official GitHub repository. Review the version, file and source, then click Confirm installation (确认安装). Build Bay verifies the SHA-256 digest and extracts the Windows ZIP to its own directory. It selects the new version and waits for you to launch it.</p>
+        <h3>Scoop on Windows</h3>
+        <p>If you use Scoop for these apps, choose Rescan (重新扫描) in Local versions. It skips the <code>current</code> alias and adds local versions. Selecting a launch version leaves your Scoop commands unchanged.</p>
+        <p>The Scoop source reads local Extras manifests. Refresh (刷新) reads them again. Confirming a Scoop installation or update may change <code>current</code>, commands and shortcuts. If you do not use Scoop, choose Official.</p>
+      </section>
+
+      <section id="updates">
+        <h2>Update alerts</h2>
+        <p>An orange <span class="badge">有新版</span> badge means the selected source has a newer stable version. Click View update (查看更新) under the artwork, or Check for updates (检查更新) in the lower left to see results for your library.</p>
+        <p class="notice">If you have 4.2 and 4.4 installed and choose 4.2, a feed offering 4.4 will stay quiet. You get an alert when a newer stable version such as 4.5 appears.</p>
+        <p>Automatic checks run at startup and every six hours while the launcher is open. Turn them off under Settings (设置). Bulk checks require a local version. Custom sources need separate permission. Checking leaves installation and version selection to you.</p>
+      </section>
+
+      <section id="custom">
+        <h2>Custom sources</h2>
+        <p>Try a real Windows x64 profile. Save the file below, click Import profile (导入配置), confirm the import and open Ref Raven’s Online versions. You should see 0.1.0. Importing a profile or testing it leaves the program uninstalled.</p>
+        <a class="example" href="../ref-raven.json" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download the Ref Raven profile (.json)</a>
+        <h3>Read a release entry</h3>
+        <p>Open App settings (软件设置) → Sources and scripts (版本源与脚本) and select Inline JSON (内嵌 JSON). Paste the array below. Test parsing (测试解析) should return one version. Click Save settings (保存设置) to keep your changes.</p>
+        <div class="snippet">
+          <div>JSON</div>
+          <pre tabindex="0"><code>[
+  {
+    "version": "0.1.0",
+    "url": "https://github.com/sudo-bcli/ref-raven/releases/download/v0.1.0/Ref-Raven-0.1.0-windows-x64.zip",
+    "sha256": "b40b9bfb5932f57041dcb36d9008aab9c641ec9dfe7e8b64bfee37d60a940694",
+    "executable": "win-unpacked/Ref Raven.exe"
+  }
+]</code></pre>
+        </div>
+        <p>Give each release a unique <code>version</code>, an HTTPS download <code>url</code> and the complete ZIP’s 64-character hexadecimal <code>sha256</code> digest. The <code>executable</code> path starts at the archive root, including <code>win-unpacked/</code> here. Check all four fields when using your own builds.</p>
+        <h3>Connect a live feed</h3>
+        <p>Inline data lists only the versions you enter. For future releases, choose Remote JSON (远程 JSON) and enter the HTTPS feed URL. A feed returning the array above works directly. If your feed wraps the entries in <code>builds</code> and adds a <code>platform</code> field, this script selects Windows x64 builds.</p>
+        <div class="snippet">
+          <div>JavaScript</div>
+          <pre tabindex="0"><code>function getVersions(data) {
+  return data.builds.filter(item =&gt; item.platform === 'win64')
+}</code></pre>
+        </div>
+        <p>Scripts process JSON synchronously without file, network or desktop access. Return up to 200 releases. The script limit is 64 KiB and input and output are each limited to 2 MiB. For trusted feeds, opt into background access in the editor. Importing a profile grants no background permission.</p>
+      </section>
+
+      <section id="faq">
+        <h2>Troubleshooting</h2>
+        <details>
+          <summary>Why won’t the launcher open?</summary>
+          <p>Extract the entire ZIP, check that the EXE and bundled DLL are together and verify that Microsoft Edge WebView2 Runtime is installed. This build is unsigned. Download it from the release page and check the digest.</p>
+        </details>
+        <details>
+          <summary>What if an old build is missing or a check fails?</summary>
+          <p>Official lists include recent builds with a compatible package and digest. Add old copies manually. If a check fails, keep using your local versions. Retry with Refresh (刷新) when connected. For Scoop, check your local Extras manifests first.</p>
+        </details>
+        <details>
+          <summary>What if a download stops or fails verification?</summary>
+          <p>Check the source, file and SHA-256 digest before downloading again. Version 0.2.0 cannot resume interrupted downloads. If the destination already exists, check the original files and add the existing EXE if intact.</p>
+        </details>
+        <details>
+          <summary>How do I move or back up my library?</summary>
+          <p>Open Settings (设置) to find the library folder. Close Build Bay and back up the entire folder, including <code>library.json</code> and <code>packages</code>. Back up external apps separately. Use Edit version (编辑版本) to fix moved paths.</p>
+        </details>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="https://sudo-bcli.github.io/software/build-bay/">Build Bay · sudo-bcli</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

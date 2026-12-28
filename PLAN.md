@@ -1,6 +1,6 @@
-# BuildBay 开发计划
+# Build Bay 开发计划
 
-BuildBay 是可定制的本地版本管理器和启动器。先服务使用 Blender、Krita、Godot 和自制游戏的个人开发者，随后让独立工作室能以自己的品牌发布游戏。本地操作离线可用，无需账户或付费服务。Windows、macOS 和 Linux 是共同目标，当前实机验证平台为 Windows x64。项目名称写作 BuildBay，仓库名为 build-bay。
+Build Bay 是可定制的本地版本管理器和启动器。先服务使用 Blender、Krita、Godot 和自制游戏的个人开发者，随后让独立工作室能以自己的品牌发布游戏。本地操作离线可用，无需账户或付费服务。Windows、macOS 和 Linux 是共同目标，当前实机验证平台为 Windows x64。项目名称写作 Build Bay，仓库名为 build-bay，Windows 便携版入口为 BuildBay.exe。
 
 ## 产品体验
 

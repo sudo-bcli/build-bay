@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在同一个启动器里管理 Blender、Krita、Godot 和自己游戏的多个版本。">
+  <meta name="theme-color" content="#0c1119">
+  <title>Build Bay · 使用指南</title>
+  <link rel="alternate" hreflang="zh-CN" href="https://sudo-bcli.github.io/build-bay/">
+  <link rel="alternate" hreflang="en" href="https://sudo-bcli.github.io/build-bay/en/">
+  <link rel="icon" href="./assets/buildbay.svg">
+  <link rel="stylesheet" href="./assets/guide.css">
+  <script src="./assets/guide.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <div class="bar wrap">
+      <a class="logo" href="#top"><img src="./assets/buildbay.svg" alt="">Build Bay</a>
+      <span class="brand-docs">使用指南</span>
+      <a class="lang" href="./en/" lang="en" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg>English</a>
+      <a class="git" href="https://github.com/sudo-bcli/build-bay" aria-label="GitHub">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21v-3c0-1 .2-2 1-2.4-3.8-.4-6.5-1.8-6.5-6.2 0-1.5.5-2.6 1.5-3.6-.5-1.4-.5-2.6 0-3.8 1.5 0 3 1 4 1.7a15 15 0 0 1 6 0C16 3 17.5 2 19 2c.5 1.2.5 2.4 0 3.8 1 1 1.5 2.1 1.5 3.6 0 4.4-2.7 5.8-6.5 6.2.8.4 1 1.4 1 2.4v3M9 19C4 21 5 16 2 16"/></svg>
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <h1>Build Bay</h1>
+      <p>在同一个启动器里管理 Blender、Krita、Godot 和自己游戏的多个版本。</p>
+      <div class="buttons">
+        <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/BuildBay-0.2.0-windows-x64.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows x64</a>
+        <a class="secondary" href="#start">快速开始 ↓</a>
+      </div>
+      <div class="meta">v0.2.0 &nbsp;·&nbsp; 便携版 ZIP &nbsp;·&nbsp; 4.75 MiB &nbsp;·&nbsp; <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256</a></div>
+    </div>
+    <div class="layout">
+      <aside>
+        <div class="label">阅读目录</div>
+        <nav aria-label="使用指南">
+          <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>快速开始</a>
+          <a href="#library"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l6 14"/></svg>本地版本</a>
+          <a href="#downloads"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载来源</a>
+          <a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>新版提醒</a>
+          <a href="#custom"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>自定义版本源</a>
+          <a href="#faq"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2c-1.4 1-2 1-2 3M12 17h.01"/></svg>常见问题</a>
+        </nav>
+        <div class="extra">
+          <a href="https://github.com/sudo-bcli/build-bay/releases">发布记录 ↗</a>
+          <a href="https://github.com/sudo-bcli/build-bay/issues">反馈问题 ↗</a>
+        </div>
+      </aside>
+      <article>
+      <section id="start">
+        <h2>快速开始</h2>
+        <ol>
+          <li><strong>解压后启动</strong>完整解压 Windows x64 便携包，把 <code>BuildBay.exe</code> 和 <code>WebView2Loader.dll</code> 保留在同一目录，双击 <code>BuildBay.exe</code>。运行需要 Microsoft Edge WebView2 Runtime。</li>
+        <li><strong>添加第一个版本</strong>在左侧选 Blender、Krita 或 Godot。已有安装时，打开「本地版本」，点「添加版本」，选取启动程序并填写版本号。还没安装时，在「在线版本」选「官网直下」，核对文件后确认安装。</li>
+        <li><strong>选择版本并启动</strong>点「启动」右侧的版本号，选择要用的版本，再点「启动」。下次打开时会记住你的选择。</li>
+        </ol>
+        <figure>
+          <a href="./assets/windows.webp"><img width="1180" height="770" loading="lazy" src="./assets/windows.webp" alt="Build Bay 的 Blender 版本列表，提供官网直下和 Scoop 两种来源"></a>
+          <figcaption>Windows 便携版的「在线版本」页，点击图片可查看原图。</figcaption>
+        </figure>
+        <p>0.2.0 是尚未签名的 Windows x64 便携版。下载后可用 PowerShell 运行 <code>Get-FileHash .\BuildBay-0.2.0-windows-x64.zip</code>，与 <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256 校验文件</a>核对。macOS 和 Linux 仍需真机验证。</p>
+      </section>
+
+      <section id="library">
+        <h2>本地版本</h2>
+        <p>旧项目偶尔需要旧版 Godot？在对应版本右侧点「更多操作 → 启动此版本」。这次启动不会改变首选版本。</p>
+        <h3>把自己的游戏加进来</h3>
+        <p>按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 搜索软件。找不到时，点左侧「添加软件」。可以先只填名称，也可以同时填版本号、选择游戏的 EXE。每个构建放在单独的目录，后续用「添加版本」继续登记。</p>
+        <p>想批量登记已有构建，可下载<a href="./island.json" download>游戏配置示例</a>，把两处 <code>path</code> 改为本机的绝对路径，再从左下角「导入配置」选择 JSON。每个文件对应一款软件，<code>id</code> 必须唯一。</p>
+        <h3>整理软件库</h3>
+        <p>「软件设置」可改名、更换封面、导出配置或移除软件。只想管理一款游戏时，可以移除其他条目。以后可在「设置 → 恢复内置软件」中补回预设。</p>
+        <p class="notice">「解除关联」和「从软件库移除」只删除记录，磁盘上的文件会保留。导出的 JSON 可能包含本机路径和脚本，分享前请检查。</p>
+      </section>
+
+      <section id="downloads">
+        <h2>下载来源</h2>
+        <p>在「在线版本」选择来源。Build Bay 会为每款软件单独记住选择，切换来源时保留已安装的版本。</p>
+        <h3>官网直下</h3>
+        <p>默认从 Blender 官方目录、KDE 稳定版目录和 Godot 官方 GitHub Releases 获取近期版本。核对来源、文件和版本，点「确认安装」。Windows ZIP 经 SHA-256 校验后解压到独立目录，成功后会选中新版本，启动仍需手动操作。</p>
+        <h3>Scoop（仅 Windows）</h3>
+        <p>已用 Scoop 管理这三款软件时，可在「本地版本」点「重新扫描」。扫描跳过 <code>current</code> 别名，只补充本机版本。切换启动版本不会改动 Scoop 的命令指向。</p>
+        <p>Scoop 来源读取本机 Extras 清单，「刷新」只会重读清单。确认执行 Scoop 安装或更新后，Scoop 可能修改 <code>current</code>、命令和快捷方式。没有 Scoop 时直接选「官网直下」即可。</p>
+      </section>
+
+      <section id="updates">
+        <h2>新版提醒</h2>
+        <p>软件名旁的 <span class="badge">有新版</span> 表示当前来源有更新的稳定版。点封面下的「查看更新」查看候选版本，或打开左下角「检查更新」查看所有软件的检查结果。</p>
+        <p class="notice">如果已登记 4.2 和 4.4，即使正在使用 4.2，来源最新为 4.4 时也不会提醒。等 4.5 稳定版发布才会出现提示。</p>
+        <p>默认在启动时和运行期间每 6 小时检查一次。可在「设置」关闭自动检查。批量检查要求已有本地版本，自定义源还需单独授权。检查不会安装或切换版本，退出程序后停止检查。</p>
+      </section>
+
+      <section id="custom">
+        <h2>自定义版本源</h2>
+        <p>先用真实的 Windows x64 配置试一次。下载下面的文件，点「导入配置 → 确认导入」，然后打开 Ref Raven 的「在线版本」。你会看到 0.1.0。导入和测试解析都不会安装程序。</p>
+        <a class="example" href="./ref-raven.json" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Ref Raven 示例配置 (.json)</a>
+        <h3>读懂一条版本记录</h3>
+        <p>打开「软件设置 → 版本源与脚本」，在「自定义版本数据」选择「内嵌 JSON」。这里粘贴下面的数组即可。点「测试解析」应得到 1 个版本，点「保存设置」才会保存。</p>
+        <div class="snippet">
+          <div>JSON</div>
+          <pre tabindex="0"><code>[
+  {
+    "version": "0.1.0",
+    "url": "https://github.com/sudo-bcli/ref-raven/releases/download/v0.1.0/Ref-Raven-0.1.0-windows-x64.zip",
+    "sha256": "b40b9bfb5932f57041dcb36d9008aab9c641ec9dfe7e8b64bfee37d60a940694",
+    "executable": "win-unpacked/Ref Raven.exe"
+  }
+]</code></pre>
+        </div>
+        <p><code>version</code> 是唯一版本名，<code>url</code> 指向 HTTPS 下载地址，<code>sha256</code> 是完整 ZIP 的 64 位十六进制摘要。<code>executable</code> 要从压缩包根目录写起，保留 <code>win-unpacked/</code> 这一层。换用自己的构建时，四个字段都要核对。</p>
+        <h3>读取自己的发布清单</h3>
+        <p>内嵌数据只会列出你写入的版本。要跟踪后续发布，选择「远程 JSON（HTTPS）」并填写清单地址。服务器直接返回上述数组就能使用。如果数据包在 <code>builds</code> 字段里，给每项加上 <code>platform</code>，可用这个脚本筛出 Windows x64 版本。</p>
+        <div class="snippet">
+          <div>JavaScript</div>
+          <pre tabindex="0"><code>function getVersions(data) {
+  return data.builds.filter(item =&gt; item.platform === 'win64')
+}</code></pre>
+        </div>
+        <p>脚本同步处理输入的 JSON，不能访问文件、网络或桌面接口。单次最多返回 200 项，脚本限 64 KiB，输入和输出各限 2 MiB。确认信任来源后，可勾选「允许后台读取此自定义源并运行脚本」。导入配置不会自动授权。</p>
+      </section>
+
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details>
+          <summary>双击后无法启动怎么办？</summary>
+          <p>先完整解压便携包，确认 EXE 和随附的 DLL 在同一目录，再检查 Microsoft Edge WebView2 Runtime 是否已安装。便携包尚未签名，请从发布页下载并校验文件。</p>
+        </details>
+        <details>
+          <summary>找不到旧版本，或者检查失败了？</summary>
+          <p>官网列表只收录近期有匹配包和校验值的版本。已有旧版本可以直接添加。检查失败时，本地版本照常使用，恢复连接后在「在线版本」点「刷新」。Scoop 来源请先核对本机 Extras 清单。</p>
+        </details>
+        <details>
+          <summary>安装中断或校验失败怎么办？</summary>
+          <p>先核对来源、文件和 SHA-256，再重新下载。0.2.0 暂不支持断点续传。若提示目录已存在，检查原目录中的程序，文件完整时可以重新添加，不要覆盖原有版本。</p>
+        </details>
+        <details>
+          <summary>移动程序后，如何找回版本和设置？</summary>
+          <p>「设置 → 软件库目录」显示实际位置。关闭 Build Bay 后备份整个目录，包括 <code>library.json</code> 和 <code>packages</code>。外部安装需另行备份。路径改变时，用「更多操作 → 编辑版本」重新定位。</p>
+        </details>
+      </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="https://sudo-bcli.github.io/software/build-bay/">Build Bay · sudo-bcli</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

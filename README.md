@@ -1,48 +1,46 @@
-# BuildBay
+# Build Bay
 
-跨平台本地软件与游戏版本管理器。用同一个启动器运行不同版本的 Blender、Krita、Godot 和自己的游戏。首次打开读取本机目录，离线使用无需账户。
+[简体中文](#简体中文) · [English](#english)　|　[下载 Windows x64 ZIP · v0.2.0](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/BuildBay-0.2.0-windows-x64.zip) · [中文文档](https://sudo-bcli.github.io/build-bay/) · [English docs](https://sudo-bcli.github.io/build-bay/en/)
 
-## 试用 0.2.0
+## 简体中文
 
-Windows x64 已实机测试。macOS 与 Linux 已加入平台适配和手动 CI 检查流程，尚未真机验证。使用 Windows 本地便携构建时，解压整个目录，双击 BuildBay.exe。Windows 需要 WebView2 Runtime。GNU 构建附带的 WebView2Loader.dll 须与 EXE 同目录。程序文件可以搬动，软件库和下载文件保存在当前 Windows 用户目录。当前试用包未签名。
+Build Bay 是本地软件和游戏的版本管理器。你可以用旧版 Godot 继续维护项目，换到新版试用新功能，也可以在同一个启动器里管理 Blender、Krita 和自己游戏的多个构建。本地启动无需联网或登录。
 
-1. **本地版本**。Windows 首次启动从 Scoop 用户安装目录读取三款预设软件，略过 current 别名。此后点“重新扫描”补充版本。列表不自动删除失效记录。选中版本后点“启动”，也可通过启动按钮右侧下拉菜单切换。这里只改变 BuildBay 的选择，Scoop 的 current 和系统 PATH 保持原样。
-2. **添加自己的软件**。点左侧“添加软件”，填写名称、版本和本机程序的绝对路径。Windows 选择 EXE，macOS 选择 .app，Linux 选择有执行权限的文件。只填名称可先建空条目。点“添加版本”继续登记版本，右侧菜单可编辑路径、单次启动或解除关联。使用 Ctrl K 搜索软件。
-3. **定制软件库**。在“软件设置”中改名称、简介、封面，或导出该软件的 JSON。移除不需要的预设可只保留一款游戏。设置中可恢复缺少的预设。移除和解除关联只删除库里的记录。请先备份自定义配置。
-4. **在线版本**。选择“官网直下”或 Windows 上的“Scoop”。每款软件独立记住选择。自定义来源在“软件设置 → 版本源与脚本”里配置。切换来源不会修改已有安装。
-5. **检查更新**。左侧软件名旁出现橙色“有新版”时，点击封面下的横幅可直接查看。左下角“检查更新”能看到总数、版本和失败状态。检查本身不会安装、启动或切换软件。
+### 在 Windows 上开始使用
 
-### 新版检查规则
+1. 从 [v0.2.0 发布页](https://github.com/sudo-bcli/build-bay/releases/tag/v0.2.0) 下载 Windows x64 便携包。此版本**尚未签名**。在下载目录运行 `Get-FileHash .\BuildBay-0.2.0-windows-x64.zip`，与 [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt) 核对。
+2. 完整解压 ZIP，将 `WebView2Loader.dll` 和 `BuildBay.exe` 保留在同一目录。确认系统已安装 Microsoft Edge WebView2 Runtime，双击 `BuildBay.exe`。
+3. 选择左侧的软件。已有安装时，点「添加本地版本」或「添加版本」，选择启动程序，填写版本名。需要下载时，打开「在线版本」，核对来源、版本和文件后确认安装。
+4. 在「本地版本」点选版本，或用「启动」右侧的下拉菜单切换，再点「启动」。若只想临时运行另一版，打开该行的「更多操作 → 启动此版本」。
 
-默认启动后及运行期间每 6 小时检查已登记的软件。设置里可关闭自动检查，仍可手动检查。仅打开在线页也可单独读取所选来源。自定义源默认不参与批量或后台检查，在软件设置里勾选“允许后台读取此自定义源并运行脚本”即可开启。导入的配置无法替用户授予此权限。
+Windows x64 已实机测试。macOS 和 Linux 已有平台适配和手动 CI 检查流程，尚未真机验证。便携包可移动，软件库和下载内容仍在当前用户的数据目录中。
 
-按数字段比较本地最高版本和远端稳定版，例如 1.10 高于 1.9。识别 v 前缀、四段版号及常见预发布后缀。只有 nightly 等无法比较的标签时不提示。选择低版本不会误报。单次检查失败时仍能启动本地软件，本次会话会保留上次成功的同源列表并标注失败。启动器关闭时不在系统后台驻留。
+### 管理软件库
 
-### 官网直下
+- **添加软件**。按 `Ctrl+K` 搜索。找不到时点「添加软件」，可先只填名称，也可同时登记版本和启动程序的绝对路径。Windows 选择 `.exe`，macOS 选择 `.app`，Linux 选择有执行权限的文件。
+- **重新扫描**。在 Windows 上首次打开时，Build Bay 会读取 Scoop 用户目录中的三款预设软件，跳过 `current` 别名。用「重新扫描」补充遗漏的版本。扫描会保留失效记录，路径变更后可用「更多操作 → 编辑版本」修正。
+- **定制和移除**。在「软件设置」里更改名称、简介、封面或导出配置。只想管理自己的游戏时，可先导出需要保留的配置，再移除其他条目。「解除关联」和「从软件库移除」会保留磁盘文件。「设置 → 恢复内置软件」可补回缺少的预设。
 
-| 软件 | 来源 | 支持的官方包 |
+### 下载来源与新版提醒
+
+「在线版本」按软件记住所选来源，切换来源会保留现有安装。默认的「官网直下」无需 Scoop。列表只显示能找到匹配包和 SHA-256 的近期版本，其他版本可手动添加。
+
+| 软件 | 官网版本范围 | 软件包 |
 | --- | --- | --- |
-| Blender | [官方目录](https://download.blender.org/release/) 与各版本的 SHA-256 文件 | Windows ZIP、macOS DMG、Linux x64 tar.xz |
-| Krita | [KDE 稳定版](https://download.kde.org/stable/krita/) 与配套校验文件 | Windows x64 ZIP、macOS DMG、Linux x64 AppImage |
-| Godot | [官方 GitHub Releases](https://github.com/godotengine/godot/releases) 最近 8 条中的稳定版和摘要 | 按平台与架构匹配标准版 ZIP |
+| Blender | [官方目录](https://download.blender.org/release/) 最近三个系列各取最新匹配补丁，Intel Mac 限 4.5 系列 | Windows ZIP、macOS DMG、Linux x64 tar.xz |
+| Krita | [KDE 稳定版](https://download.kde.org/stable/krita/) 最近三个大版本各取最新稳定版 | Windows x64 ZIP、macOS DMG、Linux x64 AppImage |
+| Godot | [GitHub Releases](https://github.com/godotengine/godot/releases) 最近八条发布中的标准稳定版 | 按平台和架构匹配 ZIP |
 
-官网模式不读取 Scoop 清单。下载需用户确认。Windows ZIP 和 Linux 可托管的 ZIP 会隔离解包并登记，Linux 只给指定入口设置执行位。macOS 安装包、Linux tar.xz 和 AppImage 需选址保存，校验后自行安装并“添加版本”。AppImage 请在确认来源可信后设置执行权限。校验值只能检查文件是否与清单一致，无法独立证明来源可信。暂未接入 Linux ARM64 的 Blender 和 Krita、Windows ARM64 的 Krita。
+- **安装或下载**。确认后，Build Bay 会校验并隔离解压 Windows 和 Linux 的托管 ZIP，登记并选中新版本，等待你手动启动。Linux 只给指定入口设置执行权限。macOS 安装包及 Linux tar.xz、AppImage 需选择保存位置，校验后自行安装，再用「添加版本」登记。仅在确认来源可信后赋予 AppImage 执行权限。暂未接入 Linux ARM64 的 Blender 和 Krita、Windows ARM64 的 Krita。
+- **Scoop（仅 Windows）**。三款内置软件可使用本机 Extras 清单，需自行安装 Scoop 并添加 Extras。扫描目录为 `%SCOOP%\apps`，默认 `%USERPROFILE%\scoop\apps`。「刷新」只重读本地清单，可能落后于官网。切换本地版本会保留 Scoop 的 `current` 和系统 `PATH`。**确认调用 Scoop 安装或更新后，Scoop 可能刷新清单、更改 `current`、命令和快捷方式。** 非 Extras 的现有安装请沿用原来源管理。Build Bay 遵守本机 PowerShell 执行策略。
+- **检查更新**。默认在启动后及运行期间每 6 小时检查已有本地版本的软件。看到橙色「有新版」时，点封面下的横幅查看。左下角「检查更新」显示总数、版本和失败状态。可在「设置」关闭「自动检查软件更新」并保留手动检查，退出后检查停止。检查只提示，不会安装、启动或切换版本。
+- **判断规则**。按数字段比较本地最高可识别版本和所选来源的最高稳定版，例如 `1.10` 高于 `1.9`。支持 `v` 前缀、四段版本号和常见预发布后缀。选用旧版本身不会触发提示。只有 `nightly` 等无法比较的标签时不提示。
 
-### 可选的 Scoop 来源
+从 0.1.0 升级会保留软件库和当前选择。未修改的内置源迁移到官网模式，改过的源保留在「自定义」中。
 
-Windows 用户安装目录取 SCOOP 环境变量下的 apps，缺省为 %USERPROFILE%/scoop/apps。只读扫描和安装指令相互独立。没有安装 Scoop 仍能官网直下。Scoop 模式显示本机 Extras 清单中的版本，可能落后于官网。刷新只会重读本地清单。仅支持三款内置软件，未添加 Extras 时需先自行配置。**确认执行后，Scoop 可能刷新清单、切换 current、更新命令或快捷方式。** BuildBay 不代为安装 Scoop、添加 bucket 或绕过 PowerShell 执行策略。
+### 导入自己的软件或游戏
 
-0.1.0 的本地库和所选版本会保留，原封不动的内置源迁移至官网模式。改过的版本源保留在“自定义”中。上游字段、访问频率和版号可能变化。
-
-## 用配置接入软件
-
-从左下角“导入配置”选择一个 JSON 文件，每个文件对应一款软件。相同 ID 不会覆盖现有记录。导出内容包含本机路径和自定义脚本，分享前请检查。首次扫描后预设会存入软件库，更新源码中的预设不会覆盖已有定制。
-
-- [独立游戏样例](examples/island.json) 使用两个 Windows 示例路径。请先改成自己的路径，或者导入后通过版本菜单选择实际 EXE。无需服务器。
-- [Godot 历史版本样例](examples/godot-history.json) 适用于 Windows x64。进入“在线版本”后读取最近 8 条发布记录，筛选包含 SHA-256 的 Windows x64 稳定版。它有独立的 ID 和安装目录。
-- [内置预设](src/catalog.json) 定义扫描规则，官网解析见 [official.ts](src/official.ts)。文件本身为预设数组，导入功能接受其中的单个对象。
-
-最小配置如下。
+将以下路径替换为本机路径，保存为 JSON，再点「导入配置 → 确认导入」。一个文件只放一个软件对象，最多 2 MiB。已有 ID 不会被覆盖。导出的配置可能含本机路径和脚本，分享前请检查。
 
 ```json
 {
@@ -52,20 +50,25 @@ Windows 用户安装目录取 SCOOP 环境变量下的 apps，缺省为 %USERPRO
 }
 ```
 
-ID 和版本名须以英文字母或数字开头，允许点、下划线、加号、短横线，最多 64 个字符。可选字段包括 description、selected、cover（explorer、fox、knight）和 scan（package、executable）。导入后，带 scan 的软件可用“重新扫描”读取 Scoop 目录。版本按名称中的数字排序，未实现完整的 SemVer 优先级。
+ID 和版本名最长 64 个字符，以英文字母或数字开头，另可用 `. _ + -`，不能以点结尾。重复检查忽略大小写。可选字段有 `description`、`selected`、`cover`（`explorer`、`fox`、`knight`）和 `scan`（`package`、`executable`）。含 `scan` 的条目可在 Windows 上重新扫描 Scoop。列表按名称中的数字排序，未实现完整的 SemVer 优先级。
 
-### 版本源与脚本
+- [独立游戏示例](examples/island.json) 含两个本地版本。可直接修改路径或在导入后用「编辑版本」指定实际 EXE，无需服务器。
+- [Ref Raven 示例](docs/ref-raven.json) 使用已发布的 Windows x64 ZIP 演示内嵌版本源。导入后打开「在线版本」即可看到 0.1.0，读取列表无需联网。
+- [Godot 历史版示例](examples/godot-history.json) 使用独立 ID 和安装目录。打开「在线版本」会从最近八条发布中筛选带 SHA-256 的 Windows x64 稳定版。
+- [内置预设](src/catalog.json) 是扫描规则数组，导入时取其中单个对象。预设首次保存后，修改源码不会覆盖已有定制。官网解析见 [official.ts](src/official.ts)。
 
-在“软件设置 → 版本源与脚本”中设置远程 HTTPS 地址或内嵌 JSON，也可在配置文件的 source 中提供 url 或 data，二选一。无脚本时，数据是对象数组，每项包含以下字段。
+### 自定义版本源与脚本
 
-| 字段 | 内容 |
+在「软件设置 → 版本源与脚本」选择「远程 JSON（HTTPS）」或「内嵌 JSON」。在配置文件中对应 `source.url` 和 `source.data`，两者选一。无脚本时，数据直接使用版本对象数组。内嵌输入框只填数组，完整软件对象用于「导入配置」。
+
+| 字段 | 填写内容 |
 | --- | --- |
-| version | 唯一版本名 |
-| url | 不含账户密码的 HTTPS 安装包地址 |
-| sha256 | 64 个十六进制字符。发布者可用 PowerShell 的 Get-FileHash 获取 |
-| executable | 托管 ZIP 内的相对启动路径，包含包内顶层目录。仅下载的安装包可留空 |
+| `version` | 唯一版本名 |
+| `url` | 不含账户密码的 HTTPS 安装包地址 |
+| `sha256` | 文件的 64 位十六进制 SHA-256，可用 PowerShell 的 `Get-FileHash` 获取 |
+| `executable` | ZIP 内的相对启动路径，包含包内顶层目录。仅下载的安装包可留空 |
 
-如果上游字段不同，将同步 JavaScript 函数粘贴到编辑器，用“测试解析”查看结果。下面假设上游 JSON 有一个 builds 数组。
+如果上游数据包含 `builds` 数组，且 Windows ZIP 的根目录里有 `MyGame.exe`，可将以下同步函数粘贴到脚本框。点「测试解析」查看结果，再点「保存设置」。
 
 ```js
 function getVersions(data) {
@@ -78,36 +81,163 @@ function getVersions(data) {
 }
 ```
 
-脚本以纯文本存于 source.script，在独立 QuickJS 上下文中处理传入的 JSON。没有 DOM、Tauri、Node.js、网络或文件系统接口。脚本限 64 KiB，输入和输出各限 2 MiB，每次最多 200 项，运行时限制 24 MiB 内存和约 250 ms 执行时间。当前在界面线程执行，耗时脚本可能造成短暂停顿。
+导入时不运行脚本。「测试解析」和「在线版本」可手动读取来源并运行脚本。要参与批量和后台检查，需先登记本地版本，并在软件设置中自行勾选「允许后台读取此自定义源并运行脚本」。导入配置无法授予这项权限。
 
-## 存储和限制
+`source.script` 保存脚本文本。每次运行都在独立 QuickJS 上下文中处理输入 JSON，无法访问 DOM、Tauri、Node.js、网络或文件系统。脚本上限 64 KiB，输入和输出各 2 MiB，最多返回 200 项。内存上限 24 MiB，运行时间约 250 ms。脚本在界面线程执行，复杂计算可能造成短暂停顿。
 
-- 设置页显示数据目录。Windows 默认 %LOCALAPPDATA%\\studio.bcli.buildbay，library.json 保存版本和选择，packages 下按软件 ID、版本分目录安装。备份时关闭客户端。暂不支持多实例并行编辑。
-- 支持 HTTPS 下载、SHA-256 校验和 ZIP 中的存储及 Deflate 压缩。下载上限 4 GiB、解压上限 16 GiB、最多 10 万项。拒绝路径穿越、链接、特殊文件和覆盖已有版本目录。仅安装可信程序。
-- 同一时间安装一个版本。请等待安装结束后再关闭客户端。中断后需重新下载。若已解除关联且文件仍在，可从原目录重新添加启动程序。暂未实现断点续传、卸载文件、增量更新、任意前端插件、独立品牌打包、商业支付及 DRM。
-- 封面为项目原创生成插图，应用图标从本机 EXE 读取。软件名称与图标归各自权利人所有。当前仅供开发试用，外部分发前需复核依赖许可、通知、签名和安装流程。
+### 排错、备份和限制
 
-## 本地开发
+| 遇到的问题 | 处理方法 |
+| --- | --- |
+| 无法启动 | 检查 WebView2 Runtime 和同目录的 DLL。若某个版本启动失败，检查启动路径，必要时编辑或重新扫描。 |
+| 检查失败或没有匹配版本 | 查看「在线版本」的来源和错误。上游格式、访问频率限制及包名可能变化。检查失败后仍可启动本地程序，本次会话会标注并保留同一来源上次成功的列表。 |
+| 目标已存在或下载中断 | 解除关联后可从原目录重新添加程序。安装不会覆盖已有目录。一次安装一个版本，完成前请勿关闭客户端，中断后需重新下载。 |
+| 迁移或备份 | 在「设置」查看软件库目录，Windows 默认为 `%LOCALAPPDATA%\studio.bcli.buildbay`。关闭客户端后备份 `library.json` 和 `packages`，前者保存版本和选择，后者按软件 ID 和版本存放托管安装。外部安装另行备份。避免多实例同时编辑。 |
 
-仓库附有手动触发的 [Desktop checks](.github/workflows/desktop.yml) 工作流，分别在 Windows、macOS、Linux 运行测试与编译，参考 [Tauri 官方构建流程](https://v2.tauri.app/distribute/pipelines/github/)。不会自动发布。
+托管安装使用 HTTPS 和 SHA-256，支持 ZIP 的存储及 Deflate 压缩。下载上限 4 GiB，解压上限 16 GiB，最多 10 万项。拒绝路径穿越、链接和特殊文件。校验值能确认文件与清单一致，仍须核实发布者和清单来源。
 
-安装 Node.js 22.12+ 和 npm、Rust stable，以及 [Tauri Windows 构建依赖](https://v2.tauri.app/start/prerequisites/)。推荐 MSVC 工具链。本次 Windows x64 也验证了 Rust GNU 与 MinGW-w64 的便携构建。GNU 构建时将目标目录放在无空格路径。
+0.2.0 暂无断点续传、卸载文件、增量更新、任意前端插件、独立品牌打包、支付或 DRM。封面是为本项目生成的原创插图，Windows 应用图标从本机 EXE 读取。第三方名称和图标归各自权利人所有。
+
+### 本地开发
+
+安装 Node.js 22.12+ 和 npm、Rust stable 及 [Tauri 构建依赖](https://v2.tauri.app/start/prerequisites/)。Windows 推荐 MSVC。Windows x64 便携包也已用 Rust GNU 和 MinGW-w64 验证，GNU 构建请将目标目录放在无空格路径下。
 
 ```powershell
 npm ci
 npm run tauri dev
 ```
 
-仅运行 Vite 无法访问本地软件库。以下命令检测类型、运行单元测试并嵌入前端生成本地可执行文件。
+仅启动 Vite 无法访问本地软件库。以下命令检查类型、运行测试，并将前端嵌入发布构建。
 
 ```powershell
 npm run build
 npm test
 cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-cargo test --manifest-path src-tauri/Cargo.toml
+cargo test --manifest-path src-tauri/Cargo.toml --locked --features custom-protocol
 cargo build --manifest-path src-tauri/Cargo.toml --release --features custom-protocol --locked
 ```
 
-可执行文件在 src-tauri/target/release 下，或位于自定义 CARGO_TARGET_DIR 的 release 目录。该目录中如有 WebView2Loader.dll，请一并复制。
+产物位于 `src-tauri/target/release` 或自定义 `CARGO_TARGET_DIR` 下的 `release` 目录。如有 `WebView2Loader.dll` 请随程序一起复制。[Desktop checks](.github/workflows/desktop.yml) 需手动触发，在 Windows、macOS 和 Linux 上运行测试和编译，不自动发布。另见 [Tauri 构建流程](https://v2.tauri.app/distribute/pipelines/github/)。
 
-[开发路线](PLAN.md) · [协作约定](AGENTS.md)
+[开发路线](PLAN.md) · [协作约定](AGENTS.md) · [English](#english)
+
+## English
+
+Build Bay manages local versions of software and games. Keep an older Godot release for an existing project, try new features in another, and launch Blender, Krita or your own game builds from the same library. Local launches work offline without an account.
+
+[Download v0.2.0 for Windows x64](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/BuildBay-0.2.0-windows-x64.zip) · [Documentation](https://sudo-bcli.github.io/build-bay/en/) · [简体中文](#简体中文)
+
+### Get started on Windows
+
+1. Download the portable ZIP from the [v0.2.0 release](https://github.com/sudo-bcli/build-bay/releases/tag/v0.2.0). This build is **unsigned**. In the download folder, run `Get-FileHash .\BuildBay-0.2.0-windows-x64.zip` in PowerShell and compare the result with [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.2.0/SHA256SUMS.txt).
+2. Extract the entire ZIP. Keep `WebView2Loader.dll` next to `BuildBay.exe`. Make sure the Microsoft Edge WebView2 Runtime is installed, then double-click `BuildBay.exe`.
+3. Pick an app in the sidebar. To register an existing installation, choose **添加本地版本** or **添加版本** (Add version), select its executable and enter a version name. To download a build, open **在线版本** (Online versions) and review the source, version and file before confirming.
+4. Select a release under **本地版本** (Local versions) or use the drop-down beside **启动** (Launch). Click **启动** to run it. To launch another version once without changing your selection, open its row menu and choose **启动此版本** (Launch this version).
+
+Windows x64 has been tested on hardware. macOS and Linux have platform support and a manually triggered CI workflow, but still need testing on hardware. You can move the portable folder. The library and downloads stay in your user data directory.
+
+### Manage your library
+
+- **Add an app.** Press `Ctrl+K` to search. Use **添加软件** (Add software) to enter just a name, or include a version and an absolute path. Pick an `.exe` on Windows, an `.app` on macOS or an executable file on Linux.
+- **Rescan.** On first launch, Build Bay checks the Windows user’s Scoop directory for the three built-in apps, skipping the `current` alias. Use **重新扫描** (Rescan) to find additional versions. Scanning keeps old entries. If a file moved, use **编辑版本** (Edit version) in the row menu to update its path.
+- **Customize or remove entries.** Open **软件设置** (App settings) to edit the name, description and cover or export a profile. To keep only your game, export any profiles you want to retain and remove the other entries. Unlinking a version or removing an app leaves the files on disk. Use **设置 → 恢复内置软件** (Settings → Restore built-in apps) to bring back missing presets.
+
+### Downloads and update notices
+
+Build Bay remembers the source you choose for each app under Online versions. Switching sources leaves installed versions intact. The default **官网直下** (Direct download) works without Scoop. The list shows recent matching packages with SHA-256 checksums. You can add other versions manually.
+
+| App | Releases checked | Packages |
+| --- | --- | --- |
+| Blender | Latest matching patch in each of the three most recent [official series](https://download.blender.org/release/), limited to 4.5 on Intel Macs | Windows ZIP, macOS DMG, Linux x64 tar.xz |
+| Krita | Latest stable release in each of the three most recent major versions in the [KDE directory](https://download.kde.org/stable/krita/) | Windows x64 ZIP, macOS DMG, Linux x64 AppImage |
+| Godot | Standard stable builds among the eight most recent [GitHub releases](https://github.com/godotengine/godot/releases) | ZIP matched to platform and architecture |
+
+- **Install or download.** After confirmation, Build Bay verifies managed Windows and Linux ZIPs, extracts them in a staging directory, registers the new version and selects it. Launch it when ready. On Linux, only the designated executable receives execute permission. For macOS packages and Linux tar.xz or AppImage files, choose a save location. After verification, install manually and add the version to the library. Only grant execute permission to an AppImage you trust. Direct downloads are unavailable for Blender and Krita on Linux ARM64 and Krita on Windows ARM64.
+- **Scoop on Windows.** Install Scoop and add the Extras bucket yourself to use its local manifests for the three built-in apps. The scan path is `%SCOOP%\apps`, defaulting to `%USERPROFILE%\scoop\apps`. Refresh rereads the local manifest, which can lag behind the official site. Selecting a local build leaves Scoop’s `current` alias and system `PATH` unchanged. **Confirming a Scoop install or update may refresh manifests and change `current`, commands or shortcuts.** Manage installations from other buckets through their original source. Build Bay respects your PowerShell execution policy.
+- **Check for updates.** By default, Build Bay checks apps with registered local versions at startup and every six hours while running. An orange **有新版** badge marks an available update. Click the banner below the cover for details. **检查更新** (Check for updates) in the lower left shows the count, versions and errors. You can disable automatic checks in Settings and still check manually. Checks stop on exit and never install, launch or switch versions.
+- **Version comparison.** Build Bay compares the highest recognizable local version with the highest stable version from the selected source, so `1.10` ranks above `1.9`. It recognizes a leading `v`, four-part versions and common prerelease suffixes. Selecting an older build alone won’t trigger an alert. Labels like `nightly` alone cannot be compared.
+
+Upgrading from 0.1.0 keeps your library and selected versions. Untouched built-in sources switch to direct downloads. Edited sources remain available under Custom.
+
+### Import an app or game
+
+Replace the example path with your own, save the following as JSON and select **导入配置 → 确认导入** (Import profile → Confirm). Each file contains one app object, up to 2 MiB. Duplicate IDs cannot overwrite existing entries. Check exported profiles for local paths and scripts before sharing.
+
+```json
+{
+  "id": "my-game",
+  "name": "My Game",
+  "versions": [{ "version": "0.1.0", "path": "D:/Builds/0.1.0/My Game.exe" }]
+}
+```
+
+IDs and version names start with an ASCII letter or digit, allow `. _ + -` and have a 64-character limit. They cannot end in a period. Duplicate checks ignore case. Optional fields include `description`, `selected`, `cover` (`explorer`, `fox` or `knight`) and `scan` (`package` and `executable`). Profiles with `scan` can rescan Scoop on Windows. The list sorts numbers within names and does not implement full SemVer precedence.
+
+- The [local game example](examples/island.json) includes two versions. Edit the paths or select the actual executables through Edit version after import. No server is required.
+- The [Ref Raven example](docs/ref-raven.json) points to a published Windows x64 ZIP. Import it and open Online versions to see 0.1.0. The inline listing works offline.
+- The [Godot history example](examples/godot-history.json) uses its own ID and installation directory. Opening Online versions filters the eight most recent releases for Windows x64 stable builds with SHA-256 digests.
+- The [built-in presets](src/catalog.json) form an array of scan rules. Import one object at a time. Once saved, your customizations survive changes to the source presets. See [official.ts](src/official.ts) for the official download logic.
+
+### Custom sources and scripts
+
+In **软件设置 → 版本源与脚本** (App settings → Version source and scripts), choose either remote JSON over HTTPS or embedded JSON. In a profile, set exactly one of `source.url` and `source.data`. Without a script, the source must supply an array of version objects. Paste just the array into the embedded JSON field. Use Import profile for the full app object.
+
+| Field | Value |
+| --- | --- |
+| `version` | Unique version name |
+| `url` | HTTPS package URL without embedded credentials |
+| `sha256` | File SHA-256 as 64 hexadecimal characters, available through PowerShell’s `Get-FileHash` |
+| `executable` | Relative path inside a managed ZIP, including any top-level folder. May be empty for download-only packages. |
+
+If the feed has a `builds` array and the Windows ZIP contains `MyGame.exe` at its root, paste this synchronous function into the script editor. Click **测试解析** (Test parsing), check the result and choose **保存设置** (Save settings).
+
+```js
+function getVersions(data) {
+  return data.builds.filter(item => item.platform === 'win64').map(item => ({
+    version: item.tag,
+    url: item.zip,
+    sha256: item.checksum,
+    executable: 'MyGame.exe'
+  }))
+}
+```
+
+Importing a profile does not run its script. Test parsing and Online versions can read a source and run its script on demand. For bulk and background checks, register a local version and enable **允许后台读取此自定义源并运行脚本** in App settings. Imported profiles cannot grant this permission.
+
+`source.script` stores plain text. Each run processes the input JSON in a fresh QuickJS context without access to the DOM, Tauri, Node.js, networking or the file system. Scripts are limited to 64 KiB, input and output to 2 MiB each, and results to 200 entries. Each run has 24 MiB of memory and about 250 ms. Complex scripts may briefly pause the interface because they run on the UI thread.
+
+### Troubleshooting, backups and limits
+
+| Problem | What to do |
+| --- | --- |
+| Launch fails | Check the WebView2 Runtime and the DLL next to the launcher. If a specific build fails, check its executable path, edit it or rescan. |
+| A check fails or no version matches | Review the source and error under Online versions. Upstream formats, rate limits and package names can change. Local launches still work. The last successful list for that source stays marked as a previous result for the current session. |
+| The destination exists or a download stopped | If you unlinked a build, add its executable from the original folder. Installation will not overwrite that folder. Install one version at a time and keep the launcher open until it finishes. Restart interrupted downloads from the beginning. |
+| Moving or backing up your library | Find the library folder under Settings. On Windows it defaults to `%LOCALAPPDATA%\studio.bcli.buildbay`. Close the app, then back up `library.json` for versions and selections and `packages` for managed installations grouped by app ID and version. Back up external installations separately. Avoid editing the library in multiple instances. |
+
+Managed installations use HTTPS and SHA-256. ZIP entries may be stored or compressed with Deflate. Downloads are capped at 4 GiB, extracted data at 16 GiB and archive entries at 100,000. Build Bay rejects path traversal, links and special files. A checksum confirms a match with the manifest. Verify that you trust both the publisher and the manifest source.
+
+Version 0.2.0 does not support resumable downloads, file removal, incremental updates, arbitrary frontend plugins, custom-branded builds, payments or DRM. Cover illustrations were generated for this project. Windows app icons come from local EXE files. Third-party names and icons belong to their respective owners.
+
+### Local development
+
+Install Node.js 22.12+ and npm, stable Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). MSVC is recommended on Windows. The portable Windows x64 build was also tested with Rust GNU and MinGW-w64. Keep the GNU target directory in a path without spaces.
+
+```powershell
+npm ci
+npm run tauri dev
+```
+
+Vite alone cannot access the local library. Run these commands to check types, run tests and embed the frontend into the release build.
+
+```powershell
+npm run build
+npm test
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo test --manifest-path src-tauri/Cargo.toml --locked --features custom-protocol
+cargo build --manifest-path src-tauri/Cargo.toml --release --features custom-protocol --locked
+```
+
+Look for the executable in `src-tauri/target/release` or the `release` directory under your custom `CARGO_TARGET_DIR`. Include `WebView2Loader.dll` if present. The manual [Desktop checks](.github/workflows/desktop.yml) workflow runs tests and builds on Windows, macOS and Linux without publishing. See the [Tauri build guide](https://v2.tauri.app/distribute/pipelines/github/).
+
+[Roadmap](PLAN.md) · [Contributor notes](AGENTS.md) · [简体中文](#简体中文)
