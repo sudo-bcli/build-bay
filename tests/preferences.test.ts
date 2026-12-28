@@ -34,15 +34,17 @@ describe('system defaults and manual preferences', () => {
 
   it('ignores corrupt data without losing an independently valid setting', () => {
     for (const input of ['{', '{}', '[]', 'null', null]) {
-      expect(readPreferences(input)).toEqual({ language: 'system', theme: 'system' })
+      expect(readPreferences(input)).toEqual({ language: 'system', theme: 'system', selfUpdates: true })
     }
     expect(readPreferences('{"language":"de","theme":"dark"}')).toEqual({
       language: 'system',
       theme: 'dark',
+      selfUpdates: true,
     })
     expect(readPreferences('{"language":"en","theme":false}')).toEqual({
       language: 'en',
       theme: 'system',
+      selfUpdates: true,
     })
   })
 
@@ -73,6 +75,8 @@ describe('system defaults and manual preferences', () => {
       media.matches = true
       media.dispatchEvent(new Event('change'))
       expect(root.dataset.theme).toBe('dark')
+      setPreferences({ selfUpdates: false })
+      expect(getPreferences().selfUpdates).toBe(false)
       setPreferences({ language: 'zh-CN' })
       setPreferences({ theme: 'light' })
       expect(native.theme).toHaveBeenCalledWith('light')
@@ -83,7 +87,8 @@ describe('system defaults and manual preferences', () => {
       win.dispatchEvent(new Event('languagechange'))
       media.dispatchEvent(new Event('change'))
       expect(getPreferences()).toMatchObject({ locale: 'zh-CN', appearance: 'light' })
-      expect(readPreferences(saved)).toEqual({ language: 'zh-CN', theme: 'light' })
+      expect(readPreferences(saved)).toEqual({ language: 'zh-CN', theme: 'light', selfUpdates: false })
+      expect(getPreferences().selfUpdates).toBe(false)
       setPreferences({ language: 'system', theme: 'system' })
       expect(native.theme).toHaveBeenLastCalledWith(null)
       await vi.waitFor(() => expect(root.lang).toBe('en'))

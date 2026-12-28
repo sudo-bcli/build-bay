@@ -29,16 +29,17 @@
       <h1>Build Bay</h1>
       <p>Manage multiple versions of Blender, Krita, Godot and your own games in one launcher.</p>
       <div class="buttons">
-        <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/BuildBay-0.3.0-windows-x64.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Windows</a>
+        <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/BuildBay-0.3.1-windows-x64.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Windows</a>
         <a class="secondary" href="#start">Quick start ↓</a>
       </div>
-      <div class="meta">v0.3.0 &nbsp;·&nbsp; Portable x64 ZIP &nbsp;·&nbsp; 4.77 MiB &nbsp;·&nbsp; <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt">SHA-256</a></div>
+      <div class="meta">v0.3.1 &nbsp;·&nbsp; Portable x64 ZIP &nbsp;·&nbsp; 4.85 MiB &nbsp;·&nbsp; <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/SHA256SUMS.txt">SHA-256</a></div>
     </div>
     <div class="layout">
       <aside>
         <div class="label">On this page</div>
         <nav aria-label="User guide">
           <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Quick start</a>
+          <a href="#self-update"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>Update Build Bay</a>
           <a href="#library"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l6 14"/></svg>Local versions</a>
           <a href="#downloads"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download sources</a>
           <a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Update alerts</a>
@@ -54,7 +55,7 @@
       <section id="start">
         <h2>Quick start</h2>
         <ol>
-          <li><strong>Extract and launch</strong>Extract the entire Windows x64 ZIP. Keep <code>WebView2Loader.dll</code> next to <code>BuildBay.exe</code> and double-click the EXE. You need Microsoft Edge WebView2 Runtime.</li>
+          <li><strong>Extract and launch</strong>Extract the entire Windows x64 ZIP into a writable folder. Keep <code>WebView2Loader.dll</code> next to <code>BuildBay.exe</code> and double-click the EXE. You need Microsoft Edge WebView2 Runtime.</li>
         <li><strong>Add your first version</strong>Choose Blender, Krita or Godot on the left. Already installed? Open Local versions, click Add version and enter the version and executable. Otherwise, open Online versions, choose Official, review the package and confirm installation.</li>
         <li><strong>Pick a version and run it</strong>Click the version number beside Launch, pick a version, then click Launch. Build Bay remembers your choice next time.</li>
         </ol>
@@ -62,10 +63,22 @@
           <a href="../assets/windows.webp"><img width="1180" height="770" loading="lazy" src="../assets/windows.webp" alt="Build Bay showing Blender releases and the official and Scoop source options"></a>
           <figcaption>Online versions in the Windows build. Select the screenshot to open it at full size.</figcaption>
         </figure>
-        <p>The 0.3.0 release is an unsigned Windows x64 build. In PowerShell, run <code>Get-FileHash .\BuildBay-0.3.0-windows-x64.zip</code> and compare the result with the <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt">SHA-256 checksum</a>. The macOS and Linux ports still need testing on hardware.</p>
+        <p><code>BuildBay.exe</code> has no Windows code signature. In PowerShell, run <code>Get-FileHash .\BuildBay-0.3.1-windows-x64.zip</code> and compare the result with the <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/SHA256SUMS.txt">SHA-256 checksum</a>. The macOS and Linux ports still need testing on hardware.</p>
         <h3 id="appearance">Language and appearance</h3>
         <p>Open Settings (设置) in the lower left. The Language (界面语言) menu offers System, 简体中文 and English. System uses Simplified Chinese on Chinese-language systems and English elsewhere. Under Appearance (外观), independently choose System, Light or Dark.</p>
         <p>Both preferences default to System. Changes take effect immediately. Build Bay saves them on this device and leaves them out of exported app profiles.</p>
+      </section>
+
+      <section id="self-update">
+        <h2>Update Build Bay</h2>
+        <p class="notice"><strong>Using 0.3.0 or earlier?</strong> Quit the old version and follow the <a href="#start">quick start</a> to download the ZIP manually once. Extract it into a new writable folder and use the same Windows account to keep your library and settings.</p>
+        <p>Starting with 0.3.1, Build Bay checks GitHub Releases for its own updates at startup and every six hours while running. In Settings, clear <strong>Check Build Bay automatically</strong> to disable just these checks. Select <strong>Check for updates</strong> next to the Build Bay version number to check the launcher, or use the button in the lower left to check the launcher and your library together.</p>
+        <h3>One-click updates on Windows x64</h3>
+        <ol>
+          <li><strong>Review the update</strong>Choose Release notes to see what changed. To keep working, choose Later. You can return to Settings when ready.</li>
+          <li><strong>Update and restart</strong>Click this button to start the download. Keep the window open. Build Bay verifies the update manifest’s Ed25519 signature and the ZIP’s SHA-256 digest, replaces only <code>BuildBay.exe</code> and <code>WebView2Loader.dll</code> in the current portable folder, then restarts.</li>
+        </ol>
+        <p>If replacement or startup fails, Build Bay tries to restore the previous version. If the folder is read-only or the update still fails, choose <strong>Download manually</strong> to open the <a href="https://github.com/sudo-bcli/build-bay/releases/latest">release page</a>. Quit Build Bay, download and verify the ZIP, then extract it into a new writable folder. Other platforms offer update alerts and a link to the release page.</p>
       </section>
 
       <section id="library">
@@ -93,7 +106,7 @@
         <h2>Update alerts</h2>
         <p>An orange <span class="badge">Update</span> badge means the selected source has a newer stable version. Click View update under the artwork, or Check for updates in the lower left to see results for your library.</p>
         <p class="notice">If you have 4.2 and 4.4 installed and choose 4.2, a feed offering 4.4 will stay quiet. You get an alert when a newer stable version such as 4.5 appears.</p>
-        <p>Automatic checks run at startup and every six hours while the launcher is open. Turn them off under Settings. Bulk checks require a local version. Custom sources need separate permission. Checking leaves installation and version selection to you.</p>
+        <p>Automatic checks run at startup and every six hours while the launcher is open. To disable them, clear Check installed apps automatically in Settings. Bulk checks require a local version. Custom sources need separate permission. Checking leaves installation and version selection to you.</p>
       </section>
 
       <section id="custom">
@@ -129,7 +142,7 @@
         <h2>Troubleshooting</h2>
         <details>
           <summary>Why won’t the launcher open?</summary>
-          <p>Extract the entire ZIP, check that the EXE and bundled DLL are together and verify that Microsoft Edge WebView2 Runtime is installed. This build is unsigned. Download it from the release page and check the digest.</p>
+          <p>Extract the entire ZIP, check that the EXE and bundled DLL are together and verify that Microsoft Edge WebView2 Runtime is installed. Download the ZIP from the release page and check its digest.</p>
         </details>
         <details>
           <summary>What if an old build is missing or a check fails?</summary>
@@ -137,7 +150,7 @@
         </details>
         <details>
           <summary>What if a download stops or fails verification?</summary>
-          <p>Check the source, file and SHA-256 digest before downloading again. Version 0.3.0 cannot resume interrupted downloads. If the destination already exists, check the original files and add the existing EXE if intact.</p>
+          <p>Check the source, file and SHA-256 digest before downloading again. Version 0.3.1 cannot resume interrupted downloads. If the destination already exists, check the original files and add the existing EXE if intact.</p>
         </details>
         <details>
           <summary>How do I move or back up my library?</summary>

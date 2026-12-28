@@ -1,0 +1,113 @@
+.shell:has(.self-banner) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.shell:has(.self-banner) main {
+  min-height: 0;
+}
+.self-banner {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  background: var(--selected);
+  color: var(--text);
+  border-bottom: 1px solid var(--selected-line);
+  padding: 10px 22px;
+}
+.self-banner .self-actions {
+  margin-left: auto;
+}
+.self-banner p {
+  flex-basis: 100%;
+}
+.self-heading,
+.self-actions,
+.self-title,
+.self-title span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.self-heading {
+  justify-content: space-between;
+}
+.self-title {
+  font-size: 13px;
+  color: var(--subtle);
+}
+.self-title svg,
+.self-actions svg,
+.self-heading button svg {
+  width: 15px;
+  height: 15px;
+}
+.self-title strong {
+  font-size: 14px;
+  color: var(--bright);
+}
+.self-title .self-version {
+  color: var(--mint);
+  font-weight: 650;
+}
+.self-actions .plain,
+.self-heading .plain {
+  font-size: 13px;
+  padding: 7px 8px;
+  color: var(--mint);
+}
+.self-panel .self-actions {
+  margin-top: 8px;
+  justify-content: space-between;
+}
+.self-panel {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.self-panel label.checkline {
+  margin: 6px 0 0;
+}
+.self-panel p[role='alert'] {
+  margin: 8px 0 0;
+}
+.modal:has(.preferences) > .checkline {
+  margin-top: 10px;
+}
+.modal:has(.preferences) .self-panel {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+@media (max-height: 680px) {
+  .self-banner {
+    padding-block: 6px;
+  }
+  .shell:has(.self-banner) .hero {
+    height: 190px;
+    min-height: 190px;
+  }
+  .shell:has(.self-banner) .pane .empty {
+    min-height: 0;
+    padding: 5px;
+    gap: 6px;
+  }
+  dialog:has(.preferences) {
+    width: 530px;
+  }
+  .modal:has(.preferences) .self-panel {
+    padding-top: 8px;
+  }
+  .modal:has(.preferences) footer {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0;
+    margin: 4px 0 -8px;
+    background: var(--panel);
+  }
+  .modal:has(.preferences) > label {
+    margin-top: 7px;
+  }
+  .modal:has(.preferences) .hint {
+    margin-block: 6px;
+  }
+}

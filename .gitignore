@@ -7,3 +7,4 @@ artifacts/
 *.local
 .env*
 .DS_Store
+*.dpapi

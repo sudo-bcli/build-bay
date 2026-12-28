@@ -6,6 +6,7 @@ export type Theme = 'light' | 'dark'
 export interface Preferences {
   language: 'system' | Language
   theme: 'system' | Theme
+  selfUpdates: boolean
 }
 
 const key = 'build-bay.preferences.v1'
@@ -18,10 +19,11 @@ export function readPreferences(value: string | null): Preferences {
   } catch {
     // Malformed preferences must never block access to the library.
   }
-  const { language, theme } = data ?? {}
+  const { language, theme, selfUpdates } = data ?? {}
   return {
     language: language === 'zh-CN' || language === 'en' ? language : 'system',
     theme: theme === 'light' || theme === 'dark' ? theme : 'system',
+    selfUpdates: selfUpdates !== false,
   }
 }
 
@@ -60,6 +62,7 @@ function apply(unsaved = snapshot.unsaved) {
     snapshot.appearance === appearance &&
     snapshot.language === choices.language &&
     snapshot.theme === choices.theme &&
+    snapshot.selfUpdates === choices.selfUpdates &&
     snapshot.unsaved === unsaved
   )
     return

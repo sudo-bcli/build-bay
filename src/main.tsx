@@ -28,6 +28,8 @@ import type { Library, Profile, LocalBuild, Release, Progress } from './types'
 import { Actions, InstallDialog, LocalEditor, Modal, ProfileEditor } from './dialogs'
 import { UpdateBanner, UpdateSummary, Catalog } from './UpdatesPanel'
 import { useUpdates } from './useUpdates'
+import { useSelfUpdate } from './useSelfUpdate'
+import { SelfUpdatePanel, SelfUpdateProgress } from './SelfUpdatePanel'
 import { builtIn, channelFor, updateFor } from './updates'
 import { runtime, entryLabel } from './runtime'
 import { asFailure, descriptionFor, errorText, useText } from './i18n'
@@ -117,6 +119,17 @@ function App() {
   const timer = useRef<number>(0)
   const writing = useRef(false)
   const [busy, setBusy] = useState(false)
+  const selfUpdate = useSelfUpdate(
+    !!lib,
+    () => busy || writing.current || !!progress,
+    () =>
+      notify(['Build Bay 更新失败，已恢复旧版', 'Build Bay update failed. Restored the previous version.']),
+  )
+
+  function checkAll() {
+    updates.checkAll()
+    void selfUpdate.check()
+  }
 
   useEffect(() => {
     host
@@ -187,6 +200,7 @@ function App() {
   const result = app && updates.get(app)
   const sourceReady = app && (builtIn(app.id) || app.source)
   const badges = library.apps.filter((a) => updateFor(a, updates.get(a)?.items ?? []))
+  const updateCount = badges.length + (selfUpdate.release ? 1 : 0)
   const available = presets().filter((a) => !library.apps.some((b) => same(a.id, b.id)))
   const matches = library.apps.filter((a) => a.name.toLowerCase().includes(search.trim().toLowerCase()))
   async function persist(next: Library) {
@@ -308,6 +322,7 @@ function App() {
   )
   return (
     <div className="shell">
+      <SelfUpdatePanel update={selfUpdate} place="banner" />
       <aside>
         <div className="brand">
           <img src="/buildbay.svg" alt="" />
@@ -357,11 +372,11 @@ function App() {
           <button
             onClick={() => {
               open('updates')
-              updates.checkAll()
+              checkAll()
             }}
           >
             <BellRing /> {t('检查更新', 'Check for updates')}
-            {badges.length > 0 && <span className="badge">{badges.length}</span>}
+            {updateCount > 0 && <span className="badge">{updateCount}</span>}
           </button>
           <input
             hidden
@@ -619,7 +634,8 @@ function App() {
         <UpdateSummary
           library={library}
           get={updates.get}
-          checkAll={updates.checkAll}
+          checkAll={checkAll}
+          selfUpdate={selfUpdate}
           close={close}
           view={async (item) => {
             try {
@@ -634,6 +650,7 @@ function App() {
       {popup === 'prefs' && (
         <Modal title={t('设置', 'Settings')} close={close}>
           <Appearance />
+          <SelfUpdatePanel update={selfUpdate} place="settings" />
           <label className="checkline">
             <input
               type="checkbox"
@@ -653,11 +670,11 @@ function App() {
                 }
               }}
             />
-            {t('自动检查软件更新', 'Check for updates automatically')}
+            {t('自动检查已安装软件更新', 'Check installed apps automatically')}
           </label>
           <p className="hint">
             {t(
-              '启动后及每 6 小时检查已安装软件。仅提示新版，不自动安装。自定义源需在软件设置里单独开启。',
+              '启动及每 6 小时检查，仅提示新版。自定义源需在软件设置中开启。',
               'Check on startup and every 6 hours. Updates require confirmation. Enable custom sources separately in App settings.',
             )}
           </p>
@@ -667,29 +684,25 @@ function App() {
           </label>
           <p className="hint">
             {t(
-              '软件记录保存在 library.json，托管版本保存在 packages。外部安装的程序保留在原位。',
-              'App profiles are in library.json and managed builds in packages. External apps stay in place.',
+              '软件记录保存在 library.json，仅托管版本保存在 packages。',
+              'library.json stores your app list. Only managed builds go in packages.',
             )}
           </p>
           {available.length > 0 && <label>{t('恢复内置软件', 'Restore built-in apps')}</label>}
-          {available.length ? (
-            available.map((a) => (
-              <button
-                key={a.id}
-                className="secondary"
-                onClick={() =>
-                  host
-                    .scan(a)
-                    .then((p) => change(add(library, p)))
-                    .catch((e) => setProblem(asFailure(e)))
-                }
-              >
-                <Plus /> {a.name}
-              </button>
-            ))
-          ) : (
-            <p className="hint">{t('所有内置软件都已在库中。', 'All built-in apps are in your library.')}</p>
-          )}
+          {available.map((a) => (
+            <button
+              key={a.id}
+              className="secondary"
+              onClick={() =>
+                host
+                  .scan(a)
+                  .then((p) => change(add(library, p)))
+                  .catch((e) => setProblem(asFailure(e)))
+              }
+            >
+              <Plus /> {a.name}
+            </button>
+          ))}
           {problem && <p role="alert">{errorText(problem)}</p>}
           <footer>
             <button className="primary" onClick={close}>
@@ -764,6 +777,7 @@ function App() {
           start={startInstall}
         />
       )}
+      <SelfUpdateProgress update={selfUpdate} />
       {message && (
         <div role="status" className="toast">
           {Array.isArray(message) ? t(...message) : errorText(message)}

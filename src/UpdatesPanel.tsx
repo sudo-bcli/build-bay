@@ -13,6 +13,8 @@ import { same } from './model'
 import { builtIn, channelFor, mayCheck, updateFor } from './updates'
 import { runtime, platformName } from './runtime'
 import type { Result } from './useUpdates'
+import type { SelfUpdate } from './useSelfUpdate'
+import { SelfUpdatePanel } from './SelfUpdatePanel'
 import type { ScoopInfo } from './host'
 import { Modal } from './dialogs'
 import { errorText, useText } from './i18n'
@@ -166,12 +168,14 @@ export function UpdateSummary({
   library,
   get,
   checkAll,
+  selfUpdate,
   close,
   view,
 }: {
   library: Library
   get: (app: Profile) => Result | undefined
   checkAll: () => void
+  selfUpdate: SelfUpdate
   close: () => void
   view: (app: Profile) => void
 }) {
@@ -179,6 +183,7 @@ export function UpdateSummary({
   const relevant = library.apps.filter((app) => mayCheck(app) || !!get(app))
   return (
     <Modal title={t('软件更新', 'Software updates')} close={close} wide>
+      <SelfUpdatePanel update={selfUpdate} place="summary" />
       <p className="hint">
         {t(
           '按各软件选择的来源检查。检查不会安装软件或更改当前版本。',
@@ -214,8 +219,8 @@ export function UpdateSummary({
       {!relevant.length && (
         <p>
           {t(
-            '添加本地版本后即可检查更新。自定义源需在软件设置中单独启用。',
-            'Add a local version to check for updates. For custom sources, enable background checks in App settings.',
+            '添加本地版本后即可检查对应软件的更新。自定义源需在软件设置中单独启用。',
+            'Add a local version to check for app updates. For custom sources, enable background checks in App settings.',
           )}
         </p>
       )}
@@ -223,7 +228,11 @@ export function UpdateSummary({
         <button
           className="secondary"
           onClick={checkAll}
-          disabled={!library.apps.some(mayCheck) || relevant.some((a) => get(a)?.fetching)}
+          disabled={
+            selfUpdate.checking ||
+            (!selfUpdate.native && !library.apps.some(mayCheck)) ||
+            relevant.some((a) => get(a)?.fetching)
+          }
         >
           <RefreshCw /> {t('重新检查', 'Check again')}
         </button>

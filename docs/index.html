@@ -29,16 +29,17 @@
       <h1>Build Bay</h1>
       <p>在同一个启动器里管理 Blender、Krita、Godot 和自己游戏的多个版本。</p>
       <div class="buttons">
-        <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/BuildBay-0.3.0-windows-x64.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows x64</a>
+        <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/BuildBay-0.3.1-windows-x64.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows x64</a>
         <a class="secondary" href="#start">快速开始 ↓</a>
       </div>
-      <div class="meta">v0.3.0 &nbsp;·&nbsp; 便携版 ZIP &nbsp;·&nbsp; 4.77 MiB &nbsp;·&nbsp; <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt">SHA-256</a></div>
+      <div class="meta">v0.3.1 &nbsp;·&nbsp; 便携版 ZIP &nbsp;·&nbsp; 4.85 MiB &nbsp;·&nbsp; <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/SHA256SUMS.txt">SHA-256</a></div>
     </div>
     <div class="layout">
       <aside>
         <div class="label">阅读目录</div>
         <nav aria-label="使用指南">
           <a href="#start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>快速开始</a>
+          <a href="#self-update"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>更新 Build Bay</a>
           <a href="#library"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l6 14"/></svg>本地版本</a>
           <a href="#downloads"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载来源</a>
           <a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>新版提醒</a>
@@ -54,7 +55,7 @@
       <section id="start">
         <h2>快速开始</h2>
         <ol>
-          <li><strong>解压后启动</strong>完整解压 Windows x64 便携包，把 <code>BuildBay.exe</code> 和 <code>WebView2Loader.dll</code> 保留在同一目录，双击 <code>BuildBay.exe</code>。运行需要 Microsoft Edge WebView2 Runtime。</li>
+          <li><strong>解压后启动</strong>将 Windows x64 便携包完整解压到可写目录，把 <code>BuildBay.exe</code> 和 <code>WebView2Loader.dll</code> 保留在同一目录，双击 <code>BuildBay.exe</code>。运行需要 Microsoft Edge WebView2 Runtime。</li>
         <li><strong>添加第一个版本</strong>在左侧选 Blender、Krita 或 Godot。已有安装时，打开「本地版本」，点「添加版本」，选取启动程序并填写版本号。还没安装时，在「在线版本」选「官网直下」，核对文件后确认安装。</li>
         <li><strong>选择版本并启动</strong>点「启动」右侧的版本号，选择要用的版本，再点「启动」。下次打开时会记住你的选择。</li>
         </ol>
@@ -62,10 +63,22 @@
           <a href="./assets/windows.webp"><img width="1180" height="770" loading="lazy" src="./assets/windows.webp" alt="Build Bay 的 Blender 版本列表，提供官网直下和 Scoop 两种来源"></a>
           <figcaption>Windows 便携版的「在线版本」页，点击图片可查看原图。</figcaption>
         </figure>
-        <p>0.3.0 是尚未签名的 Windows x64 便携版。下载后可用 PowerShell 运行 <code>Get-FileHash .\BuildBay-0.3.0-windows-x64.zip</code>，与 <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt">SHA-256 校验文件</a>核对。macOS 和 Linux 仍需真机验证。</p>
+        <p><code>BuildBay.exe</code> 尚无 Windows 代码签名。下载后可用 PowerShell 运行 <code>Get-FileHash .\BuildBay-0.3.1-windows-x64.zip</code>，与 <a href="https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/SHA256SUMS.txt">SHA-256 校验文件</a>核对。macOS 和 Linux 仍需真机验证。</p>
         <h3 id="appearance">界面语言和外观</h3>
         <p>打开左下角的「设置」（Settings）。在「界面语言」（Language）下拉框选「跟随系统」、简体中文或 English。跟随系统时，中文系统显示简体中文，其他系统显示英文。「外观」（Appearance）可单独选择「跟随系统」、「浅色」或「深色」。</p>
         <p>两项默认都跟随系统。更改即时生效，保存在本机，不会写入导出的软件配置。</p>
+      </section>
+
+      <section id="self-update">
+        <h2>更新 Build Bay</h2>
+        <p class="notice"><strong>还在用 0.3.0 或更早版本？</strong> 请先退出旧版，按<a href="#start">快速开始</a>手动下载一次，完整解压到可写的新目录。用同一 Windows 账户打开新版，原来的软件库和设置会保留。</p>
+        <p>从 0.3.1 起，Build Bay 默认在启动时和运行期间每 6 小时通过 GitHub Releases 检查自身更新。在「设置」里可单独关闭「自动检查 Build Bay 更新」。要手动检查 Build Bay，点版本号旁的「检查更新」。左下角的「检查更新」会同时检查 Build Bay 和软件库里的应用。</p>
+        <h3>Windows x64 便携版一键更新</h3>
+        <ol>
+          <li><strong>查看新版</strong>出现新版提示时，点「发行说明」查看改动。想继续工作就选「稍后提醒」，也可以稍后从「设置」里更新。</li>
+          <li><strong>立即更新并重启</strong>点击此按钮后才会下载。请保持窗口打开。Build Bay 会核验更新清单的 Ed25519 签名和 ZIP 的 SHA-256，验证通过后只替换当前目录中的 <code>BuildBay.exe</code> 和 <code>WebView2Loader.dll</code>，然后自动重启。</li>
+        </ol>
+        <p>替换或启动失败时，Build Bay 会尝试恢复旧版。如果程序目录不可写，或更新仍然失败，点「手动下载」打开发布页。退出程序后，从<a href="https://github.com/sudo-bcli/build-bay/releases/latest">最新发布页</a>下载并核对 ZIP，完整解压到可写的新目录。其他平台仅提供新版提醒和发布页链接。</p>
       </section>
 
       <section id="library">
@@ -93,7 +106,7 @@
         <h2>新版提醒</h2>
         <p>软件名旁的 <span class="badge">有新版</span> 表示当前来源有更新的稳定版。点封面下的「查看更新」查看候选版本，或打开左下角「检查更新」查看所有软件的检查结果。</p>
         <p class="notice">如果已登记 4.2 和 4.4，即使正在使用 4.2，来源最新为 4.4 时也不会提醒。等 4.5 稳定版发布才会出现提示。</p>
-        <p>默认在启动时和运行期间每 6 小时检查一次。可在「设置」关闭自动检查。批量检查要求已有本地版本，自定义源还需单独授权。检查不会安装或切换版本，退出程序后停止检查。</p>
+        <p>默认在启动时和运行期间每 6 小时检查一次。可在「设置」关闭「自动检查已安装软件更新」。批量检查要求已有本地版本，自定义源还需单独授权。检查不会安装或切换版本，退出程序后停止检查。</p>
       </section>
 
       <section id="custom">
@@ -129,7 +142,7 @@
         <h2>常见问题</h2>
         <details>
           <summary>双击后无法启动怎么办？</summary>
-          <p>先完整解压便携包，确认 EXE 和随附的 DLL 在同一目录，再检查 Microsoft Edge WebView2 Runtime 是否已安装。便携包尚未签名，请从发布页下载并校验文件。</p>
+          <p>先完整解压便携包，确认 EXE 和随附的 DLL 在同一目录，再检查 Microsoft Edge WebView2 Runtime 是否已安装。请从发布页下载并校验文件。</p>
         </details>
         <details>
           <summary>找不到旧版本，或者检查失败了？</summary>
@@ -137,7 +150,7 @@
         </details>
         <details>
           <summary>安装中断或校验失败怎么办？</summary>
-          <p>先核对来源、文件和 SHA-256，再重新下载。0.3.0 暂不支持断点续传。若提示目录已存在，检查原目录中的程序，文件完整时可以重新添加，不要覆盖原有版本。</p>
+          <p>先核对来源、文件和 SHA-256，再重新下载。0.3.1 暂不支持断点续传。若提示目录已存在，检查原目录中的程序，文件完整时可以重新添加，不要覆盖原有版本。</p>
         </details>
         <details>
           <summary>移动程序后，如何找回版本和设置？</summary>

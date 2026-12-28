@@ -9,3 +9,4 @@
 - 新版提示按软件所选来源比较本机最高版本，切勿将预发布、来源失败或当前故意选择的旧版本误报为有更新。自定义脚本后台检查须由用户开启。macOS 和 Linux 不显示 Scoop，官网直下不依赖任何包管理器。
 - 涉及 UI 时检查窄窗口、键盘、错误、空列表和中英文路径。涉及安装时验证正常包、错误哈希、越界路径、已存在目标、断网和重启。区分浏览器预览、真实桌面运行与单元测试。修改后检查 git diff --check、git status --short 和新增文件。报告未测内容与已知限制，不将路线图写成完成记录。
 - 产品展示名为 Build Bay。可执行文件名、应用标识和已保存的来源字段保持兼容。README.md 与 docs/ 下的中英文指南要同步维护。文档站由 GitHub Pages 直接发布 main 分支的 docs/，无需构建。发布前检查两种语言的页面、锚点、下载链接和示例。
+- 0.3.1 起，稳定版签名流程见 [scripts/README.md](scripts/README.md)。沿用 src-tauri/update-key.hex 对应的签名密钥，绝不提交私钥。Windows 便携版需验证原地替换、失败回滚与启动确认。发布前核对 ZIP、SHA256SUMS.txt 和 buildbay-update.json，发布后运行 live_latest_release。

@@ -4,6 +4,8 @@ mod installer;
 mod library;
 mod platform;
 mod scoop;
+mod self_feed;
+mod self_update;
 
 use library::{Library, Result};
 use std::{fs, path::PathBuf, time::Duration};
@@ -192,8 +194,16 @@ async fn install_version(app: AppHandle, id: String, release: Release) -> Result
 }
 
 fn main() {
+    #[cfg(all(windows, target_arch = "x86_64"))]
+    if self_update::worker() {
+        return;
+    }
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
+            self_update::check_self_update,
+            self_update::open_self_release,
+            self_update::install_self_update,
+            self_update::confirm_self_update,
             system_info,
             system_language,
             download_file,

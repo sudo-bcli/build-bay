@@ -1,6 +1,6 @@
 # Build Bay
 
-[简体中文](#简体中文) · [English](#english)　|　[下载 Windows x64 ZIP · v0.3.0](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/BuildBay-0.3.0-windows-x64.zip) · [中文文档](https://sudo-bcli.github.io/build-bay/) · [English docs](https://sudo-bcli.github.io/build-bay/en/)
+[简体中文](#简体中文) · [English](#english)　|　[下载 Windows x64 ZIP · v0.3.1](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/BuildBay-0.3.1-windows-x64.zip) · [中文文档](https://sudo-bcli.github.io/build-bay/) · [English docs](https://sudo-bcli.github.io/build-bay/en/)
 
 ## 简体中文
 
@@ -8,8 +8,8 @@ Build Bay 是本地软件和游戏的版本管理器。你可以用旧版 Godot 
 
 ### 在 Windows 上开始使用
 
-1. 从 [v0.3.0 发布页](https://github.com/sudo-bcli/build-bay/releases/tag/v0.3.0) 下载 Windows x64 便携包。此版本**尚未签名**。在下载目录运行 `Get-FileHash .\BuildBay-0.3.0-windows-x64.zip`，与 [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt) 核对。
-2. 完整解压 ZIP，将 `WebView2Loader.dll` 和 `BuildBay.exe` 保留在同一目录。确认系统已安装 Microsoft Edge WebView2 Runtime，双击 `BuildBay.exe`。
+1. 从 [v0.3.1 发布页](https://github.com/sudo-bcli/build-bay/releases/tag/v0.3.1) 下载 Windows x64 便携包。`BuildBay.exe` 尚无 Windows 代码签名。在下载目录运行 `Get-FileHash .\BuildBay-0.3.1-windows-x64.zip`，与 [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/SHA256SUMS.txt) 核对。
+2. 将 ZIP 完整解压到可写目录，让 `WebView2Loader.dll` 和 `BuildBay.exe` 保留在同一目录。确认系统已安装 Microsoft Edge WebView2 Runtime，双击 `BuildBay.exe`。
 3. 选择左侧的软件。已有安装时，点「添加本地版本」或「添加版本」，选择启动程序，填写版本名。需要下载时，打开「在线版本」，核对来源、版本和文件后确认安装。
 4. 在「本地版本」点选版本，或用「启动」右侧的下拉菜单切换，再点「启动」。若只想临时运行另一版，打开该行的「更多操作 → 启动此版本」。
 
@@ -23,6 +23,15 @@ Windows x64 已实机测试。macOS 和 Linux 已有平台适配和手动 CI 检
 - 「外观」（Appearance）可选「跟随系统」、「浅色」或「深色」。
 
 更改即时生效，保存在本机，不会写入导出的软件配置。
+
+### 更新 Build Bay
+
+**还在用 0.3.0 或更早版本？** 请先退出旧版，按上面的步骤手动下载一次，将 ZIP 完整解压到你有写入权限的新目录。用同一 Windows 账户启动新版，即可继续使用原来的软件库和设置。
+
+从 0.3.1 起，Build Bay 默认在启动时和运行期间每 6 小时通过 GitHub Releases 检查自身更新。在「设置」中可单独关闭「自动检查 Build Bay 更新」，也可点 Build Bay 版本号旁的「检查更新」手动检查。左下角「检查更新」会同时检查 Build Bay 和软件库里的应用。
+
+- 看到新版提示后，可查看「发行说明」或点「稍后提醒」。Windows x64 便携版点「立即更新并重启」后才会下载。其他平台只提供提醒和发布页链接。
+- Build Bay 验证更新清单的 Ed25519 签名和 ZIP 的 SHA-256 后，只替换当前目录里的 `BuildBay.exe` 和 `WebView2Loader.dll`，然后重新启动。替换或启动失败时会尝试恢复旧版。若目录不可写或更新失败，可按[更新指南](https://sudo-bcli.github.io/build-bay/#self-update)手动升级。
 
 ### 管理软件库
 
@@ -42,7 +51,7 @@ Windows x64 已实机测试。macOS 和 Linux 已有平台适配和手动 CI 检
 
 - **安装或下载**。确认后，Build Bay 会校验并隔离解压 Windows 和 Linux 的托管 ZIP，登记并选中新版本，等待你手动启动。Linux 只给指定入口设置执行权限。macOS 安装包及 Linux tar.xz、AppImage 需选择保存位置，校验后自行安装，再用「添加版本」登记。仅在确认来源可信后赋予 AppImage 执行权限。暂未接入 Linux ARM64 的 Blender 和 Krita、Windows ARM64 的 Krita。
 - **Scoop（仅 Windows）**。三款内置软件可使用本机 Extras 清单，需自行安装 Scoop 并添加 Extras。扫描目录为 `%SCOOP%\apps`，默认 `%USERPROFILE%\scoop\apps`。「刷新」只重读本地清单，可能落后于官网。切换本地版本会保留 Scoop 的 `current` 和系统 `PATH`。**确认调用 Scoop 安装或更新后，Scoop 可能刷新清单、更改 `current`、命令和快捷方式。** 非 Extras 的现有安装请沿用原来源管理。Build Bay 遵守本机 PowerShell 执行策略。
-- **检查更新**。默认在启动后及运行期间每 6 小时检查已有本地版本的软件。看到橙色「有新版」时，点封面下的横幅查看。左下角「检查更新」显示总数、版本和失败状态。可在「设置」关闭「自动检查软件更新」并保留手动检查，退出后检查停止。检查只提示，不会安装、启动或切换版本。
+- **检查更新**。默认在启动后及运行期间每 6 小时检查已有本地版本的软件。看到橙色「有新版」时，点封面下的横幅查看。左下角「检查更新」显示总数、版本和失败状态。可在「设置」关闭「自动检查已安装软件更新」并保留手动检查，退出后检查停止。检查只提示，不会安装、启动或切换版本。
 - **判断规则**。按数字段比较本地最高可识别版本和所选来源的最高稳定版，例如 `1.10` 高于 `1.9`。支持 `v` 前缀、四段版本号和常见预发布后缀。选用旧版本身不会触发提示。只有 `nightly` 等无法比较的标签时不提示。
 
 从 0.1.0 升级会保留软件库和当前选择。未修改的内置源迁移到官网模式，改过的源保留在「自定义」中。
@@ -105,7 +114,7 @@ function getVersions(data) {
 
 托管安装使用 HTTPS 和 SHA-256，支持 ZIP 的存储及 Deflate 压缩。下载上限 4 GiB，解压上限 16 GiB，最多 10 万项。拒绝路径穿越、链接和特殊文件。校验值能确认文件与清单一致，仍须核实发布者和清单来源。
 
-0.3.0 暂无断点续传、卸载文件、增量更新、任意前端插件、独立品牌打包、支付或 DRM。封面是为本项目生成的原创插图，Windows 应用图标从本机 EXE 读取。第三方名称和图标归各自权利人所有。
+0.3.1 暂无断点续传、卸载文件、增量更新、任意前端插件、独立品牌打包、支付或 DRM。封面是为本项目生成的原创插图，Windows 应用图标从本机 EXE 读取。第三方名称和图标归各自权利人所有。
 
 ### 本地开发
 
@@ -134,12 +143,12 @@ cargo build --manifest-path src-tauri/Cargo.toml --release --features custom-pro
 
 Build Bay manages local versions of software and games. Keep an older Godot release for an existing project, try new features in another, and launch Blender, Krita or your own game builds from the same library. Local launches work offline without an account.
 
-[Download v0.3.0 for Windows x64](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/BuildBay-0.3.0-windows-x64.zip) · [Documentation](https://sudo-bcli.github.io/build-bay/en/) · [简体中文](#简体中文)
+[Download v0.3.1 for Windows x64](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/BuildBay-0.3.1-windows-x64.zip) · [Documentation](https://sudo-bcli.github.io/build-bay/en/) · [简体中文](#简体中文)
 
 ### Get started on Windows
 
-1. Download the portable ZIP from the [v0.3.0 release](https://github.com/sudo-bcli/build-bay/releases/tag/v0.3.0). This build is **unsigned**. In the download folder, run `Get-FileHash .\BuildBay-0.3.0-windows-x64.zip` in PowerShell and compare the result with [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.0/SHA256SUMS.txt).
-2. Extract the entire ZIP. Keep `WebView2Loader.dll` next to `BuildBay.exe`. Make sure the Microsoft Edge WebView2 Runtime is installed, then double-click `BuildBay.exe`.
+1. Download the portable ZIP from the [v0.3.1 release](https://github.com/sudo-bcli/build-bay/releases/tag/v0.3.1). `BuildBay.exe` has no Windows code signature. In the download folder, run `Get-FileHash .\BuildBay-0.3.1-windows-x64.zip` in PowerShell and compare the result with [SHA256SUMS.txt](https://github.com/sudo-bcli/build-bay/releases/download/v0.3.1/SHA256SUMS.txt).
+2. Extract the entire ZIP into a writable folder. Keep `WebView2Loader.dll` next to `BuildBay.exe`. Make sure the Microsoft Edge WebView2 Runtime is installed, then double-click `BuildBay.exe`.
 3. Pick an app in the sidebar. To register an existing installation, choose **Add local version** or **Add version**, select its executable and enter a version name. To download a build, open **Online versions** and review the source, version and file before confirming.
 4. Select a release under **Local versions** or use the drop-down beside **Launch**. Click **Launch** to run it. To launch another version once without changing your selection, open its row menu and choose **Launch this version**.
 
@@ -153,6 +162,15 @@ Open **Settings** (设置) in the lower left. Language and appearance both defau
 - **Appearance** (外观) offers **System**, **Light** and **Dark**.
 
 Changes take effect immediately. Build Bay saves them on this device and leaves them out of exported app profiles.
+
+### Update Build Bay
+
+**Using 0.3.0 or earlier?** Quit the old version and download the ZIP manually once. Extract it into a new writable folder as described above. Launch the new copy under the same Windows account to keep your library and settings.
+
+Starting with 0.3.1, Build Bay checks GitHub Releases for its own updates at startup and every six hours while running. In **Settings**, turn off **Check Build Bay automatically** to disable just these checks. To check manually, click **Check for updates** next to the Build Bay version number. **Check for updates** in the lower left checks both.
+
+- When a new version is available, choose **Release notes** or **Later**. The Windows x64 portable app downloads the update only when you choose **Update and restart**. Other platforms offer notifications and a link to the release page.
+- Build Bay verifies the update manifest’s Ed25519 signature and the ZIP’s SHA-256 digest, replaces only `BuildBay.exe` and `WebView2Loader.dll` in the current folder, then restarts. If replacement or startup fails, it tries to restore the previous version. For read-only folders or failed updates, see the [manual upgrade steps](https://sudo-bcli.github.io/build-bay/en/#self-update).
 
 ### Manage your library
 
@@ -172,7 +190,7 @@ Build Bay remembers the source you choose for each app under Online versions. Sw
 
 - **Install or download.** After confirmation, Build Bay verifies managed Windows and Linux ZIPs, extracts them in a staging directory, registers the new version and selects it. Launch it when ready. On Linux, only the designated executable receives execute permission. For macOS packages and Linux tar.xz or AppImage files, choose a save location. After verification, install manually and add the version to the library. Only grant execute permission to an AppImage you trust. Direct downloads are unavailable for Blender and Krita on Linux ARM64 and Krita on Windows ARM64.
 - **Scoop on Windows.** Install Scoop and add the Extras bucket yourself to use its local manifests for the three built-in apps. The scan path is `%SCOOP%\apps`, defaulting to `%USERPROFILE%\scoop\apps`. Refresh rereads the local manifest, which can lag behind the official site. Selecting a local build leaves Scoop’s `current` alias and system `PATH` unchanged. **Confirming a Scoop install or update may refresh manifests and change `current`, commands or shortcuts.** Manage installations from other buckets through their original source. Build Bay respects your PowerShell execution policy.
-- **Check for updates.** By default, Build Bay checks apps with registered local versions at startup and every six hours while running. An orange **Update** badge marks an available update. Click the banner below the cover for details. **Check for updates** in the lower left shows the count, versions and errors. You can disable automatic checks in Settings and still check manually. Checks stop on exit and never install, launch or switch versions.
+- **Check for updates.** By default, Build Bay checks apps with registered local versions at startup and every six hours while running. An orange **Update** badge marks an available update. Click the banner below the cover for details. **Check for updates** in the lower left shows the count, versions and errors. Turn off **Check installed apps automatically** in **Settings** to keep only manual checks for those apps. Checks stop on exit and never install, launch or switch versions.
 - **Version comparison.** Build Bay compares the highest recognizable local version with the highest stable version from the selected source, so `1.10` ranks above `1.9`. It recognizes a leading `v`, four-part versions and common prerelease suffixes. Selecting an older build alone won’t trigger an alert. Labels like `nightly` alone cannot be compared.
 
 Upgrading from 0.1.0 keeps your library and selected versions. Untouched built-in sources switch to direct downloads. Edited sources remain available under Custom.
@@ -235,7 +253,7 @@ Importing a profile does not run its script. Test parsing and Online versions ca
 
 Managed installations use HTTPS and SHA-256. ZIP entries may be stored or compressed with Deflate. Downloads are capped at 4 GiB, extracted data at 16 GiB and archive entries at 100,000. Build Bay rejects path traversal, links and special files. A checksum confirms a match with the manifest. Verify that you trust both the publisher and the manifest source.
 
-Version 0.3.0 does not support resumable downloads, file removal, incremental updates, arbitrary frontend plugins, custom-branded builds, payments or DRM. Cover illustrations were generated for this project. Windows app icons come from local EXE files. Third-party names and icons belong to their respective owners.
+Version 0.3.1 does not support resumable downloads, file removal, incremental updates, arbitrary frontend plugins, custom-branded builds, payments or DRM. Cover illustrations were generated for this project. Windows app icons come from local EXE files. Third-party names and icons belong to their respective owners.
 
 ### Local development
 
