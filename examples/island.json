@@ -1,0 +1,17 @@
+{
+  "id": "studio.island",
+  "name": "小岛",
+  "description": "独立游戏 · 本地测试",
+  "cover": "knight",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "path": "D:\\Games\\Island\\0.2.0\\Island.exe"
+    },
+    {
+      "version": "0.1.0",
+      "path": "D:\\Games\\Island\\0.1.0\\Island.exe"
+    }
+  ],
+  "selected": "0.2.0"
+}

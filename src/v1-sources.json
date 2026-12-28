@@ -1,0 +1,26 @@
+{
+  "blender": {
+    "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/blender.json",
+    "script": "function getVersions(data) {\n  const win = data.architecture['64bit']\n  return [{\n    version: data.version,\n    url: win.url,\n    sha256: win.hash,\n    executable: win.extract_dir + '/blender.exe'\n  }]\n}"
+  },
+  "krita": {
+    "data": [
+      {
+        "version": "6.0.5",
+        "url": "https://download.kde.org/stable/krita/6.0.5/krita-x64-6.0.5.zip",
+        "sha256": "94e980e55a3841e4b5222e283bbaa604ebb44df94aef6eceb069642e0994b484",
+        "executable": "krita-x64-6.0.5/bin/krita.exe"
+      },
+      {
+        "version": "5.3.5",
+        "url": "https://download.kde.org/stable/krita/5.3.5/krita-x64-5.3.5.zip",
+        "sha256": "9a14d5c6330516d803f8a67c7edde50a49261064ec1e0f8318c75f35dfcf3e50",
+        "executable": "krita-x64-5.3.5/bin/krita.exe"
+      }
+    ]
+  },
+  "godot": {
+    "url": "https://api.github.com/repos/godotengine/godot/releases/latest",
+    "script": "function getVersions(data) {\n  const file = data.assets.find(a => /^Godot_v[\\d.]+-stable_win64\\.exe\\.zip$/.test(a.name))\n  if (!file || !file.digest?.startsWith('sha256:')) return []\n  return [{\n    version: data.tag_name.replace(/-stable$/, ''),\n    url: file.browser_download_url,\n    sha256: file.digest.slice(7),\n    executable: file.name.slice(0, -4)\n  }]\n}"
+  }
+}

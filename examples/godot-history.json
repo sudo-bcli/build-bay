@@ -1,0 +1,10 @@
+{
+  "id": "godot-history",
+  "name": "Godot 历史版",
+  "description": "从 GitHub 读取最近发布的 Windows x64 稳定版",
+  "cover": "knight",
+  "source": {
+    "url": "https://api.github.com/repos/godotengine/godot/releases?per_page=8",
+    "script": "function getVersions(data) {\n  return data.filter(r => !r.prerelease && !r.draft).flatMap(r => {\n    const zip = r.assets.find(a => /^Godot_v[\\d.]+-stable_win64\\.exe\\.zip$/.test(a.name))\n    if (!zip || !zip.digest?.startsWith('sha256:')) return []\n    return [{\n      version: r.tag_name.replace(/-stable$/, ''),\n      url: zip.browser_download_url,\n      sha256: zip.digest.slice(7),\n      executable: zip.name.slice(0, -4)\n    }]\n  })\n}"
+  }
+}

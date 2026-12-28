@@ -1,0 +1,38 @@
+[
+  {
+    "id": "blender",
+    "name": "Blender",
+    "description": "3D 建模、动画与渲染",
+    "cover": "explorer",
+    "scan": {
+      "package": "blender",
+      "executable": "blender.exe"
+    },
+    "versions": [],
+    "channel": "official"
+  },
+  {
+    "id": "krita",
+    "name": "Krita",
+    "description": "数字绘画与插画创作",
+    "cover": "fox",
+    "scan": {
+      "package": "krita",
+      "executable": "bin/krita.exe"
+    },
+    "versions": [],
+    "channel": "official"
+  },
+  {
+    "id": "godot",
+    "name": "Godot",
+    "description": "2D 与 3D 游戏引擎",
+    "cover": "knight",
+    "scan": {
+      "package": "godot",
+      "executable": "godot.exe"
+    },
+    "versions": [],
+    "channel": "official"
+  }
+]
